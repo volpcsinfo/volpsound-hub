@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://volpcsinfo.github.io/volpsound-hub/sitemap.xml
