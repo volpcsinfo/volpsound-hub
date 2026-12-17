@@ -32,13 +32,80 @@ APPLE = "https://music.apple.com/artist/volpsound/1885946987"
 SPOTIFY = "https://open.spotify.com/artist/13FTmj2I6k1Cp0mE8f2nvO"
 
 PRODUCTS = [
-    ("Extended 3.30-Min Tinnitus Notch Collection (4.0 kHz – 12.0 kHz)", "$16 USD", "https://volpsound.gumroad.com/l/oxpgry", "🎚️"),
-    ("High-Frequency Tinnitus Notch Pack (11.5 kHz & 12.0 kHz)", "$12 USD", "https://volpsound.gumroad.com/l/flkeeh", "🔔"),
-    ("VolpSound: Baby Sleep & Soothing Ambience Pack (WAV)", "$12 USD", "https://volpsound.gumroad.com/l/qvncnp", "🧸"),
-    ("VolpSound: Extended Ambient & Sleep Soundscapes (3.5 Min Loops)", "$16 USD", "https://volpsound.gumroad.com/l/mlkgtv", "🎬"),
-    ("Clinical Notched Sound Therapy Bundle for Tinnitus Relief", "$19 USD", "https://volpsound.gumroad.com/l/bdhtq", "🩺"),
-    ("VolpSound: Ultimate Ambient, Sleep & Color Noise Pack", "$12 USD", "https://volpsound.gumroad.com/l/wnuwyt", "🌙"),
+    ("VolpSound Free Acoustic Notch & Color Noise Starter Pack (3 Extended WAVs)", "$0+ USD", "https://volpsound.gumroad.com/l/free-sampler", "🆓"),
+    ("VolpSound All-Access Bundle: Complete Acoustic Notch & Ambient WAV Library (6 Packs • 68 Tracks)", "$19.99 USD", "https://volpsound.gumroad.com/l/all-access", "🎁"),
+    ("VolpSound 1h & 3h Ambient, Rain & Color Noise WAV Pack (5 Long-Form Tracks)", "$9 USD", "https://volpsound.gumroad.com/l/uoymaj", "🌧️"),
+    ("VolpSound 4.0–12.0 kHz Extended Acoustic Notch Pack (17 WAV Tracks • 3m30s)", "$10 USD", "https://volpsound.gumroad.com/l/oxpgry", "🎚️"),
+    ("VolpSound 11.5 & 12.0 kHz High-Frequency Acoustic Notch Pack (6 WAV Loops • White, Green & Blue Noise)", "$4 USD", "https://volpsound.gumroad.com/l/flkeeh", "🔔"),
+    ("VolpSound 3.5-Min Seamless Ambient, Fan, Rain & Color Noise WAV Pack (9 Loops)", "$5 USD", "https://volpsound.gumroad.com/l/mlkgtv", "🌀"),
+    ("VolpSound 4–11 kHz Acoustic Notch Loop Pack (19 Seamless 60s WAVs)", "$7 USD", "https://volpsound.gumroad.com/l/bdhtq", "🔁"),
+    ("VolpSound Color Noise & Everyday Ambient 60s Loop Pack (12 Seamless WAVs)", "$5 USD", "https://volpsound.gumroad.com/l/wnuwyt", "🌙"),
 ]
+
+FREE_URL = "https://volpsound.gumroad.com/l/free-sampler"
+FREE_LABEL = {'ar': 'حزمة عيّنة WAV مجانية (Gumroad)',
+ 'de': 'Kostenloses WAV-Starterpaket (Gumroad)',
+ 'el': 'Δωρεάν πακέτο δείγματος WAV (Gumroad)',
+ 'en': 'Free WAV sample pack (Gumroad)',
+ 'es': 'Pack de muestra WAV gratis (Gumroad)',
+ 'fr': "Pack d'essai WAV gratuit (Gumroad)",
+ 'hi': 'मुफ़्त WAV सैंपल पैक (Gumroad)',
+ 'it': 'Pack di prova WAV gratuito (Gumroad)',
+ 'ja': '無料WAVサンプルパック（Gumroad）',
+ 'ko': '무료 WAV 샘플 팩 (Gumroad)',
+ 'nl': 'Gratis WAV-proefpakket (Gumroad)',
+ 'pt': 'Pack de amostra WAV grátis (Gumroad)',
+ 'ru': 'Бесплатный WAV-пакет для пробы (Gumroad)',
+ 'sv': 'Gratis WAV-provpaket (Gumroad)',
+ 'tr': 'Ücretsiz WAV örnek paketi (Gumroad)',
+ 'zh': '免费WAV试用包（Gumroad）'}
+FREE_DESC = {'ar': 'جرّب الصوت أولًا: 3 مقاطع WAV ممتدة من النوتش الصوتي والضوضاء الملونة. مجاني ($0+) ويعمل دون اتصال.',
+ 'de': 'Erst testen: 3 lange WAV-Tracks mit akustischem Notch und Farbrauschen. Kostenlos ($0+), funktioniert offline.',
+ 'el': 'Δοκιμάστε πρώτα τον ήχο: 3 εκτεταμένα κομμάτια WAV με ακουστικό notch και έγχρωμους θορύβους. Δωρεάν ($0+), λειτουργεί εκτός σύνδεσης.',
+ 'en': 'Try the sound first: 3 extended WAV tracks of acoustic notch and color noise. Free ($0+), works offline.',
+ 'es': 'Prueba primero el sonido: 3 pistas WAV extendidas de notch acústico y ruido de color. Gratis ($0+), funciona sin conexión.',
+ 'fr': "Essayez d'abord le son : 3 longues pistes WAV de notch acoustique et de bruit coloré. Gratuit ($0+), utilisable hors ligne.",
+ 'hi': 'पहले आवाज़ आज़माएँ: एकॉस्टिक नॉच और कलर नॉइज़ के 3 लंबे WAV ट्रैक। मुफ़्त ($0+), ऑफ़लाइन चलता है।',
+ 'it': 'Prova prima il suono: 3 tracce WAV estese di notch acustico e rumore colorato. Gratis ($0+), funziona offline.',
+ 'ja': 'まずは音を試せます。アコースティック・ノッチとカラーノイズの長尺WAV 3本。無料（$0+）、オフラインで再生可能。',
+ 'ko': '먼저 소리를 들어보세요. 어쿠스틱 노치와 컬러 노이즈의 확장 WAV 트랙 3개. 무료($0+), 오프라인 재생 가능.',
+ 'nl': 'Test eerst het geluid: 3 lange WAV-tracks met akoestische notch en gekleurde ruis. Gratis ($0+), werkt offline.',
+ 'pt': 'Experimente o som primeiro: 3 faixas WAV estendidas de notch acústico e ruído colorido. Grátis ($0+), funciona offline.',
+ 'ru': 'Сначала попробуйте звук: 3 расширенных WAV-трека с акустическим нотч-фильтром и цветными шумами. Бесплатно ($0+), работает офлайн.',
+ 'sv': 'Testa ljudet först: 3 utökade WAV-spår med akustisk notch och färgat brus. Gratis ($0+), fungerar offline.',
+ 'tr': 'Önce sesi deneyin: akustik notch ve renkli gürültüden oluşan 3 uzun WAV parçası. Ücretsiz ($0+), çevrimdışı çalışır.',
+ 'zh': '先试听：3条声学陷波与彩色噪音的加长WAV音轨。免费（$0+），可离线播放。'}
+DISC = {'ar': 'صوت وظيفي للاسترخاء والتركيز وحجب الأصوات. ليس جهازًا طبيًا ولا يغني عن الرعاية المتخصصة. أبقِ مستوى الصوت منخفضًا.',
+ 'de': 'Funktionales Audio für Entspannung, Fokus und Klangmaskierung. Kein Medizinprodukt und kein Ersatz für professionelle Betreuung. Lautstärke niedrig halten.',
+ 'el': 'Λειτουργικός ήχος για χαλάρωση, συγκέντρωση και συγκάλυψη ήχων. Δεν είναι ιατρική συσκευή και δεν αντικαθιστά την επαγγελματική φροντίδα. Κρατήστε χαμηλή την ένταση.',
+ 'en': 'Functional audio for relaxation, focus and sound masking. Not a medical device; it does not replace professional care. Keep the volume low.',
+ 'es': 'Audio funcional para relajación, enfoque y enmascaramiento sonoro. No es un dispositivo médico ni sustituye la atención profesional. Mantén el volumen bajo.',
+ 'fr': "Audio fonctionnel pour la détente, la concentration et le masquage sonore. Ce n'est pas un dispositif médical et ne remplace pas un suivi professionnel. Gardez un volume bas.",
+ 'hi': 'आराम, फ़ोकस और साउंड मास्किंग के लिए फ़ंक्शनल ऑडियो। यह चिकित्सा उपकरण नहीं है और पेशेवर देखभाल का विकल्प नहीं है। आवाज़ कम रखें।',
+ 'it': "Audio funzionale per rilassamento, concentrazione e mascheramento sonoro. Non è un dispositivo medico e non sostituisce l'assistenza professionale. Tieni il volume basso.",
+ 'ja': 'リラックス・集中・サウンドマスキングのための機能性オーディオです。医療機器ではなく、専門的なケアの代わりにはなりません。音量は小さめにしてください。',
+ 'ko': '휴식, 집중, 사운드 마스킹을 위한 기능성 오디오입니다. 의료기기가 아니며 전문적인 진료를 대체하지 않습니다. 볼륨은 낮게 유지하세요.',
+ 'nl': 'Functionele audio voor ontspanning, focus en geluidsmaskering. Geen medisch hulpmiddel en geen vervanging voor professionele zorg. Houd het volume laag.',
+ 'pt': 'Áudio funcional para relaxamento, foco e mascaramento sonoro. Não é um dispositivo médico nem substitui acompanhamento profissional. Mantenha o volume baixo.',
+ 'ru': 'Функциональное аудио для расслабления, концентрации и звукового маскирования. Это не медицинское устройство и не заменяет профессиональную помощь. Держите громкость низкой.',
+ 'sv': 'Funktionellt ljud för avslappning, fokus och ljudmaskering. Inte en medicinteknisk produkt och ersätter inte professionell vård. Håll volymen låg.',
+ 'tr': 'Rahatlama, odaklanma ve ses maskeleme için işlevsel ses. Tıbbi cihaz değildir ve profesyonel bakımın yerini tutmaz. Ses seviyesini düşük tutun.',
+ 'zh': '用于放松、专注和声音遮蔽的功能性音频。它不是医疗器械，也不能替代专业诊疗。请将音量调低。'}
+
+
+def gum(url, lang, medium):
+    """UTM para todo enlace a Gumroad: campaña = producto_idioma, medio = página del hub."""
+    slug = url.rstrip("/").split("/")[-1] if "/l/" in url else "store"
+    if "/l/" not in url:
+        url = url.rstrip("/") + "/"
+    sep = "&" if "?" in url else "?"
+    return f"{url}{sep}utm_source=hub&utm_medium={medium}&utm_campaign={slug}_{lang}"
+
+
+def tools_link(lang, medium):
+    sub = "es/" if lang == "es" else ""
+    return f"{TOOLS_URL}{sub}?utm_source=hub&utm_medium={medium}&utm_campaign=tools_{lang}"
+
 
 # slug "" = home. brand = etiqueta corta de tarjeta; ext = destino externo principal.
 PAGES = {
@@ -134,7 +201,7 @@ def jsonld(lang, key):
             "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "item": {
                     "@type": "Product", "name": n, "url": u, "brand": {"@id": f"{BASE_URL}/#org"},
-                    "offers": {"@type": "Offer", "price": p.split()[0].lstrip("$"), "priceCurrency": "USD", "url": u},
+                    "offers": {"@type": "Offer", "price": p.split()[0].lstrip("$").rstrip("+"), "priceCurrency": "USD", "url": u},
                 }} for i, (n, p, u, _) in enumerate(PRODUCTS)],
         })
     elif key == "app":
@@ -216,12 +283,19 @@ def render(lang, key):
                 <a class="cta-btn primary" href="{E(main_link(lang, key))}" target="_blank" rel="noopener">🎧 {E(cta)}</a>
             </div>"""
     else:
-        cta_row = f"""            <div class="cta-row">
+        if key == "gumroad":
+            cta_row = f"""            <div class="cta-row">
+                <a class="cta-btn primary" href="{E(gum(FREE_URL, lang, key))}" target="_blank" rel="noopener noreferrer">🎁 {E(FREE_LABEL[lang])}</a>
+                <a class="cta-btn secondary" href="{E(gum(info['ext'], lang, key))}" target="_blank" rel="noopener noreferrer">{info['icon']} {E(cta)}</a>
+                <a class="cta-btn secondary" href="{E(main_link(lang, key))}" target="_blank" rel="noopener">🎧 {E(hub_btn)}</a>
+            </div>"""
+        else:
+            cta_row = f"""            <div class="cta-row">
                 <a class="cta-btn primary" href="{E(info['ext'])}" target="_blank" rel="noopener noreferrer">{info['icon']} {E(cta)}</a>
                 <a class="cta-btn secondary" href="{E(main_link(lang, key))}" target="_blank" rel="noopener">🎧 {E(hub_btn)}</a>
             </div>"""
         if key == "gumroad":
-            items = [simple_card(u, ic, n, p) for n, p, u, ic in PRODUCTS]
+            items = [simple_card(gum(u, lang, key), ic, n, p) for n, p, u, ic in PRODUCTS]
             body.append(f"""        <section class="category-section">
             <h2 class="category-title">🛒 Gumroad</h2>
             <div class="cards-grid">
@@ -246,6 +320,34 @@ def render(lang, key):
 {chr(10).join(items)}
             </div>
         </section>""")
+
+
+        if key in ("home", "gumroad"):
+            art_title = "📚 Artículos y Guías (Tinnitus y Sonido)" if lang == "es" else "📚 Articles & Guides (Tinnitus & Sound)"
+            art_href = f"{pre}articles/"
+            art_items = [
+                simple_card(art_href, "📖",
+                            "Guía Completa de Sonido con Muesca (4–12 kHz) y Ruido de Colores" if lang == "es"
+                            else "Complete Notch Sound Masking Guide (4–12 kHz) & Color Noise",
+                            "Guías" if lang == "es" else "Guides", external=False),
+            ]
+            body.append(f"""        <section class="category-section">
+            <h2 class="category-title">{E(art_title)}</h2>
+            <div class="cards-grid">
+{chr(10).join(art_items)}
+            </div>
+        </section>""")
+
+    free_card = card(gum(FREE_URL, lang, key), "🎁", FREE_LABEL[lang], "$0+", FREE_DESC[lang], featured=True)
+    free_section = f"""        <section class="category-section">
+            <div class="cards-grid">
+{free_card}
+            </div>
+        </section>"""
+    if key == "home":
+        body.insert(0, free_section)
+    elif key != "gumroad":
+        body.insert(len(body) - (2 if key in ("home", "gumroad") else 1), free_section)
 
     auto = auto_lang_script(key) if lang == "en" else ""
     home_rel = rel(lang, key, lang, "home")
@@ -309,14 +411,16 @@ def render(lang, key):
             <div class="social-links">
                 <a class="social-btn" href="{E(main_link(lang, key))}" target="_blank" rel="noopener">VolpSound</a>
                 <a class="social-btn" href="{YT}" target="_blank" rel="noopener noreferrer">YouTube</a>
-                <a class="social-btn" href="{GUMROAD}" target="_blank" rel="noopener noreferrer">Gumroad</a>
+                <a class="social-btn" href="{E(gum(GUMROAD, lang, "footer"))}" target="_blank" rel="noopener noreferrer">Gumroad</a>
                 <a class="social-btn" href="{PLAY}" target="_blank" rel="noopener noreferrer">Google Play</a>
                 <a class="social-btn" href="{APPLE}" target="_blank" rel="noopener noreferrer">Apple Music</a>
                 <a class="social-btn" href="{SPOTIFY}" target="_blank" rel="noopener noreferrer">Spotify</a>
+                <a class="social-btn" href="{E(tools_link(lang, "footer"))}" target="_blank" rel="noopener">VolpSound Tools</a>
             </div>
             <nav class="lang-footer-nav" aria-label="{E(lang_label)}">
                 {pills}
             </nav>
+            <p class="home-disclaimer">{E(DISC[lang])}</p>
             <p class="copyright">© 2026 VolpSound Audio</p>
         </footer>
     </main>
@@ -336,6 +440,8 @@ def sitemap():
             pr = "1.0" if key == "home" else "0.8"
             out.append(f"  <url>\n    <loc>{url_of(l, key)}</loc>\n    <lastmod>{TODAY}</lastmod>\n"
                        f"    <priority>{pr}</priority>\n{alts}\n  </url>")
+    for slug in ['articles/', 'articles/notched-sound-therapy-tinnitus-guide.html', 'articles/color-noise-sleep-focus-tinnitus.html', 'articles/terapia-sonido-muesca-tinnitus-guia.html', 'articles/ruido-blanco-rosa-marron-verde-sueno-tinnitus.html']:
+        out.append(f"  <url>\n    <loc>{BASE_URL}/{slug}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <priority>0.7</priority>\n  </url>")
     out.append("</urlset>\n")
     return "\n".join(out)
 
