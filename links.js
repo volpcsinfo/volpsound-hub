@@ -39,7 +39,7 @@
     var referrer = encodeURIComponent("utm_source=" + SOURCE + "&utm_medium=web&utm_campaign=smart_cta_" + lang);
     var playUrl = playBase + "&referrer=" + referrer;
     var gumroadUrl = "https://volpsound.gumroad.com/?utm_source=" + SOURCE + "&utm_medium=web&utm_campaign=smart_cta_" + lang;
-    var appleUrl = "https://music.apple.com/es/artist/volpsound/1885946987";
+    var appleUrl = "https://music.apple.com/artist/volpsound/1885946987";
     var youtubeUrl = "https://youtube.com/@volpsound?sub_confirmation=1";
 
     window.VOLPSOUND_SMART_CTA = {
