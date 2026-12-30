@@ -29,16 +29,14 @@
     <meta property="og:title" content="VolpSound Hub | Gumroad, App Android, Apple Music y YouTube">
     <meta property="og:description" content="Todos los enlaces oficiales de VolpSound en un solo lugar: packs de sonido WAV en Gumroad, la app generadora de audio para Android, Apple Music, Spotify y YouTube.">
     <meta property="og:url" content="https://volpcsinfo.github.io/volpsound-hub/es/">
-    <meta property="og:image" content="https://volpcsinfo.github.io/volpsound-hub/volpsound.jpg">
+    <meta property="og:image" content="https://volpcsinfo.github.io/volpsound-hub/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="VolpSound Hub | Gumroad, App Android, Apple Music y YouTube">
     <meta name="twitter:description" content="Todos los enlaces oficiales de VolpSound en un solo lugar: packs de sonido WAV en Gumroad, la app generadora de audio para Android, Apple Music, Spotify y YouTube.">
-    <meta name="twitter:image" content="https://volpcsinfo.github.io/volpsound-hub/volpsound.jpg">
-    <link rel="icon" type="image/jpeg" href="../volpsound.jpg">
-    <link rel="apple-touch-icon" href="../volpsound.jpg">
+    <meta name="twitter:image" content="https://volpcsinfo.github.io/volpsound-hub/og-image.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
     <script type="application/ld+json">
 {
@@ -91,12 +89,25 @@
   ]
 }
     </script>
+  <link rel="icon" href="/volpsound-hub/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/volpsound-hub/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/volpsound-hub/favicon-192.png">
+  <link rel="apple-touch-icon" href="/volpsound-hub/apple-touch-icon.png">
 </head>
 <body>
     <div class="background-glow"></div>
-    <main class="container">
-        <div class="lang-bar">
-            <select id="language-selector" aria-label="Idioma">
+    <header class="top-nav">
+        <div class="top-nav-inner">
+            <a class="brand-wordmark" href="../es/">VolpSound</a>
+            <nav class="top-nav-links" aria-label="Primary">
+                <a class="top-nav-link active" href="../es/">Hub</a>
+                <a class="top-nav-link" href="../es/gumroad/">Gumroad</a>
+                <a class="top-nav-link" href="../es/app/">App</a>
+                <a class="top-nav-link" href="../es/apple-music/">Apple Music</a>
+                <a class="top-nav-link" href="../es/youtube/">YouTube</a>
+            </nav>
+            <div class="top-nav-actions">
+                <select id="language-selector" aria-label="Idioma">
                 <option value="../" data-lang="en">🇺🇸 English</option>
                 <option value="../es/" data-lang="es" selected>🇪🇸 Español</option>
                 <option value="../de/" data-lang="de">🇩🇪 Deutsch</option>
@@ -114,8 +125,10 @@
                 <option value="../zh/" data-lang="zh">🇨🇳 简体中文</option>
                 <option value="../sv/" data-lang="sv">🇸🇪 Svenska</option>
             </select>
+            </div>
         </div>
-
+    </header>
+    <main class="container">
         <header class="profile-header">
             <div class="avatar-ring">
                 <img src="../volpsound.jpg" alt="VolpSound" width="82" height="82" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
@@ -185,7 +198,17 @@
                             <span class="card-title">VolpSound en YouTube</span>
                             <span class="card-tag">YouTube</span>
                         </div>
-                        <p class="card-desc">Suscríbete a VolpSound en YouTube: sesiones de 11 horas para dormir y concentrarte, loops para dormir con pantalla negra y frecuencias de concentración profunda.</p>
+                        <p class="card-desc">Suscríbete a VolpSound en YouTube: sesiones de 10 horas Pantalla Negra, nuevas sesiones de 1 hora y pruebas de 30 s.</p>
+                    </div>
+                </a>
+                <a class="link-card featured" href="https://volpcsinfo.github.io/volpsound-guia?utm_source=hub&amp;utm_medium=home&amp;utm_campaign=guia_es" target="_blank" rel="noopener noreferrer">
+                    <div class="card-icon">📘</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">Guía Kindle: Protocolo de 7 Noches</span>
+                            <span class="card-tag">Kindle · ES</span>
+                        </div>
+                        <p class="card-desc">Guía práctica de 26 páginas en español con pasos noche a noche, cuidado del volumen y enlace puente directo al ecosistema VolpSound.</p>
                     </div>
                 </a>
             </div>
@@ -199,12 +222,13 @@
                 <a class="social-btn" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener noreferrer">Google Play</a>
                 <a class="social-btn" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener noreferrer">Apple Music</a>
                 <a class="social-btn" href="https://open.spotify.com/artist/13FTmj2I6k1Cp0mE8f2nvO" target="_blank" rel="noopener noreferrer">Spotify</a>
+                <a class="social-btn" href="https://volpcsinfo.github.io/volpsound-guia?utm_source=hub&amp;utm_medium=footer&amp;utm_campaign=guia_es" target="_blank" rel="noopener noreferrer">Kindle · ES</a>
                 <a class="social-btn" href="https://volpcsinfo.github.io/utilsvolpsound/es/?utm_source=hub&amp;utm_medium=footer&amp;utm_campaign=tools_es" target="_blank" rel="noopener">VolpSound Tools</a>
             </div>
             <nav class="lang-footer-nav" aria-label="Idioma">
                 <a href="../" hreflang="en" class="lang-pill">🇺🇸 English</a> <a href="../es/" hreflang="es" class="lang-pill active">🇪🇸 Español</a> <a href="../de/" hreflang="de" class="lang-pill">🇩🇪 Deutsch</a> <a href="../fr/" hreflang="fr" class="lang-pill">🇫🇷 Français</a> <a href="../it/" hreflang="it" class="lang-pill">🇮🇹 Italiano</a> <a href="../pt/" hreflang="pt" class="lang-pill">🇧🇷 Português</a> <a href="../ja/" hreflang="ja" class="lang-pill">🇯🇵 日本語</a> <a href="../ko/" hreflang="ko" class="lang-pill">🇰🇷 한국어</a> <a href="../ar/" hreflang="ar" class="lang-pill">🇸🇦 العربية</a> <a href="../tr/" hreflang="tr" class="lang-pill">🇹🇷 Türkçe</a> <a href="../ru/" hreflang="ru" class="lang-pill">🇷🇺 Русский</a> <a href="../nl/" hreflang="nl" class="lang-pill">🇳🇱 Nederlands</a> <a href="../el/" hreflang="el" class="lang-pill">🇬🇷 Ελληνικά</a> <a href="../hi/" hreflang="hi" class="lang-pill">🇮🇳 हिन्दी</a> <a href="../zh/" hreflang="zh" class="lang-pill">🇨🇳 简体中文</a> <a href="../sv/" hreflang="sv" class="lang-pill">🇸🇪 Svenska</a>
             </nav>
-            <p class="home-disclaimer">Audio funcional para relajación, enfoque y enmascaramiento sonoro. No es un dispositivo médico ni sustituye la atención profesional. Mantén el volumen bajo.</p>
+            <p class="home-disclaimer">Audio funcional para relajación, enfoque y enmascaramiento sonoro. No es un dispositivo médico ni sustituye la atención profesional. Mantén el volumen bajo o moderado.</p>
             <p class="copyright">© 2026 VolpSound Audio</p>
         </footer>
     </main>
