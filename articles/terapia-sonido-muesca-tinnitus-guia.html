@@ -3,77 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Qué es la Terapia de Sonido con Muesca (Notch) para el Tinnitus | VolpSound</title>
-    <meta name="description" content="Aprende cómo funciona la terapia de sonido con muesca (4–12 kHz) para el tinnitus, por qué usar WAV sin compresión y qué paquete elegir.">
+    <title>Guía de filtrado acústico notch (4–12 kHz) | VolpSound</title>
+    <meta name="description" content="Guía actualizada: aprende cómo funciona el filtrado acústico notch entre 4.0 y 12.0 kHz y por qué usar WAV sin compresión.">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://volpcsinfo.github.io/volpsound-hub/articles/terapia-sonido-muesca-tinnitus-guia.html">
+    <meta name="theme-color" content="#080b12">
+    <link rel="canonical" href="https://volpcsinfo.github.io/volpsound-hub/es/articles/acoustic-notch-filtering-guide/">
     <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_ES">
     <meta property="og:site_name" content="VolpSound">
-    <meta property="og:title" content="Qué es la Terapia de Sonido con Muesca (Notch) para el Tinnitus | VolpSound">
-    <meta property="og:description" content="Aprende cómo funciona la terapia de sonido con muesca (4–12 kHz) para el tinnitus, por qué usar WAV sin compresión y qué paquete elegir.">
-    <meta property="og:image" content="https://volpcsinfo.github.io/volpsound-hub/og-image.jpg">
+    <meta property="og:title" content="Guía de filtrado acústico notch (4–12 kHz) | VolpSound">
+    <meta property="og:description" content="Guía actualizada: aprende cómo funciona el filtrado acústico notch entre 4.0 y 12.0 kHz y por qué usar WAV sin compresión.">
+    <meta property="og:url" content="https://volpcsinfo.github.io/volpsound-hub/es/articles/acoustic-notch-filtering-guide/">
+    <meta property="og:image" content="https://volpcsinfo.github.io/volpsound-hub/og-image.jpg?v=2026.12.31.2">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Guía de filtrado acústico notch (4–12 kHz) | VolpSound">
+    <meta name="twitter:description" content="Guía actualizada: aprende cómo funciona el filtrado acústico notch entre 4.0 y 12.0 kHz y por qué usar WAV sin compresión.">
+    <meta name="twitter:image" content="https://volpcsinfo.github.io/volpsound-hub/og-image.jpg?v=2026.12.31.2">
+    <link rel="icon" href="../favicon.ico?v=2026.12.31.2" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=2026.12.31.2">
+    <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png?v=2026.12.31.2">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2026.12.31.2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
-    <link rel="icon" href="/volpsound-hub/favicon.ico" sizes="48x48">
-  <link rel="icon" type="image/png" sizes="32x32" href="/volpsound-hub/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/volpsound-hub/favicon-192.png">
-  <link rel="apple-touch-icon" href="/volpsound-hub/apple-touch-icon.png">
+    <link rel="stylesheet" href="../style.css?v=2026.12.31.2">
 </head>
 <body>
-    <div class="background-glow"></div>
+    <div class="background-glow" aria-hidden="true"></div>
+    <div class="spectrum-hairline" aria-hidden="true"></div>
+    <header class="top-nav">
+        <div class="top-nav-inner">
+            <a class="brand-wordmark" href="../es/">
+                <img class="brand-mark" src="../assets/volpsound-mark.png?v=2026.12.31.2" alt="VolpSound" width="28" height="28">
+                <span>VolpSound</span>
+            </a>
+            <nav class="top-nav-links" aria-label="Main">
+                <a class="top-nav-link" href="../es/">Inicio</a><a class="top-nav-link" href="../es/gumroad/">Gumroad</a><a class="top-nav-link" href="../es/app/">App</a><a class="top-nav-link" href="../es/apple-music/">Apple Music</a><a class="top-nav-link" href="../es/youtube/">YouTube</a><a class="top-nav-link active" href="../es/articles/" aria-current="page">Guías</a>
+            </nav>
+            <div class="top-nav-actions">
+                <a class="icon-btn" href="../es/articles/">Guías</a>
+            </div>
+        </div>
+    </header>
     <main class="container">
         <header class="profile-header">
             <div class="avatar-ring">
-                <img src="../volpsound.jpg" alt="VolpSound" width="82" height="82" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+                <img src="../assets/volpsound-logo.webp?v=2026.12.31.2" alt="VolpSound" width="72" height="72">
             </div>
-            <nav class="crumb" aria-label="breadcrumb"><a href="../">VolpSound Hub</a> › <a href="./">Artículos</a></nav>
+            <nav class="crumb" aria-label="breadcrumb"><a href="../es/">VolpSound Hub</a> <span aria-hidden="true">/</span> <a href="../es/articles/">Guías</a></nav>
             <div class="title-wrapper">
-                <h1>Terapia de Sonido con Muesca (Notch) para el Tinnitus</h1>
+                <h1>Cómo funciona el filtrado acústico notch (4–12 kHz)</h1>
             </div>
-            <p class="tagline">Guía práctica de frecuencias entre 4.0 y 12.0 kHz</p>
+            <p class="tagline">Esta guía se actualizó en nuestra nueva sección de guías en 16 idiomas.</p>
         </header>
 
         <article class="article-body">
-            <p>Quienes conviven con un pitido o zumbido constante en el oído (tinnitus o acúfenos) saben que el silencio absoluto suele hacer que el sonido se sienta más fuerte. La <strong>terapia de sonido con muesca (<em>notch</em>)</strong> es una alternativa acústica no invasiva diseñada para ofrecer un fondo suave y personalizado según la frecuencia.</p>
-
-            <h2>¿Cómo funciona el filtrado con muesca (notch)?</h2>
-            <p>A diferencia del enmascaramiento tradicional —que simplemente cubre el zumbido con ruido general—, un audio con <strong>filtro notch</strong> atenúa una banda estrecha alrededor de una frecuencia específica (por ejemplo, 6.0 kHz, 7.5 kHz, 9.0 kHz o 11.5 kHz), manteniendo agradables y presentes las frecuencias cercanas.</p>
-            <ul>
-                <li><strong>Ventaja del formato WAV sin compresión:</strong> Los algoritmos de compresión de streaming pueden deformar la muesca estrecha. Los archivos <strong>WAV</strong> conservan la curva exacta del filtro.</li>
-                <li><strong>Volumen suave y cómodo:</strong> La clave es un nivel bajo y constante que acompañe sin fatigar el oído.</li>
-                <li><strong>Bucles sin cortes (<em>seamless</em>):</strong> Loops limpios de 60 segundos, 3.5 minutos y sesiones largas de 1 y 3 horas evitan saltos bruscos.</li>
-            </ul>
-
-            <h2>¿Qué rango de frecuencia elegir? (4.0–12.0 kHz)</h2>
-            <ul>
-                <li><strong>4.0–11.0 kHz (19 Loops de 60s):</strong> Ideal para explorar y probar distintas frecuencias habituales. <a href="https://volpsound.gumroad.com/l/bdhtq?utm_source=hub&amp;utm_medium=article&amp;utm_campaign=bdhtq_terapia_sonido_muesca_tinnit" target="_blank" rel="noopener noreferrer">Ver paquete 4–11 kHz ($7) →</a></li>
-                <li><strong>4.0–12.0 kHz Extendido (17 Pistas • 3m30s):</strong> Textura más amplia y orgánica para trabajar o descansar. <a href="https://volpsound.gumroad.com/l/oxpgry?utm_source=hub&amp;utm_medium=article&amp;utm_campaign=oxpgry_terapia_sonido_muesca_tinnit" target="_blank" rel="noopener noreferrer">Ver paquete extendido ($10) →</a></li>
-                <li><strong>11.5 y 12.0 kHz Alta Frecuencia (6 Loops):</strong> Enfocado en tonos muy agudos con camas de ruido blanco, verde y azul. <a href="https://volpsound.gumroad.com/l/flkeeh?utm_source=hub&amp;utm_medium=article&amp;utm_campaign=flkeeh_terapia_sonido_muesca_tinnit" target="_blank" rel="noopener noreferrer">Ver paquete de alta frecuencia ($4) →</a></li>
-            </ul>
-
+            <p>En habitaciones silenciosas, cualquier zumbido ambiental o pitido percibido resulta más evidente. El filtrado notch acústico crea una muesca suave y estrecha alrededor de una frecuencia elegida mientras mantiene el fondo sonoro equilibrado.</p>
             <div class="cta-box">
-                <h3 style="margin-bottom:0.4rem;">Prueba la calidad antes de comprar</h3>
-                <p style="margin-bottom:0.9rem;">Descarga gratis nuestro <strong>Starter Pack</strong> (3 pistas WAV extendidas) o llévate los <strong>6 paquetes completos (68 pistas)</strong> en el bundle maestro.</p>
+                <h2>Cómo funciona el filtrado acústico notch (4–12 kHz)</h2>
+                <p>Aprende cómo funciona el filtrado acústico notch entre 4.0 y 12.0 kHz, por qué usar WAV sin compresión y cómo elegir tu rango de frecuencia.</p>
                 <div class="cta-row">
-                    <a class="cta-btn primary" href="https://volpsound.gumroad.com/l/all-access?utm_source=hub&amp;utm_medium=article&amp;utm_campaign=all-access_terapia_sonido_muesca_tinnit" target="_blank" rel="noopener noreferrer">🎁 All-Access Bundle ($19.99)</a>
-                    <a class="cta-btn secondary" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=hub&amp;utm_medium=article&amp;utm_campaign=free-sampler_terapia_sonido_muesca_tinnit" target="_blank" rel="noopener noreferrer">🆓 Starter Pack Gratis ($0+)</a>
+                    <a class="cta-btn primary" href="../es/articles/acoustic-notch-filtering-guide/">Leer guía <svg class="cta-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+                    <a class="cta-btn secondary" href="../es/articles/">Guías</a>
                 </div>
             </div>
-
-            <p class="disclaimer"><em>Aviso: Las pistas de VolpSound están diseñadas para relajación, confort acústico y enmascaramiento sonoro. No son un dispositivo médico ni sustituyen el diagnóstico o tratamiento de un audiólogo o profesional de la salud.</em></p>
+            <p class="disclaimer"><em>Audio funcional para relajación, enfoque y enmascaramiento sonoro. No es un dispositivo médico ni sustituye la atención profesional. Mantén el volumen bajo.</em></p>
         </article>
 
         <footer class="social-footer">
-            <div class="social-links">
-                <a class="social-btn" href="../">VolpSound Hub</a>
-                <a class="social-btn" href="../gumroad/">Gumroad</a>
-                <a class="social-btn" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener noreferrer">YouTube</a>
-                <a class="social-btn" href="https://open.spotify.com/artist/13FTmj2I6k1Cp0mE8f2nvO" target="_blank" rel="noopener noreferrer">Spotify</a>
+            <div class="footer-brand">
+                <img class="brand-mark" src="../assets/volpsound-mark.png?v=2026.12.31.2" alt="VolpSound" width="24" height="24">
+                <span>VolpSound</span>
+                <span class="footer-spectrum-mini" aria-hidden="true"></span>
             </div>
+            <div class="social-links">
+                <a class="social-btn" href="https://volpcsinfo.github.io/VolpSoundM/es/?utm_source=hub&amp;utm_medium=landing&amp;utm_campaign=home_es" target="_blank" rel="noopener">VolpSound</a>
+                <a class="social-btn" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a class="social-btn" href="https://volpsound.gumroad.com/?utm_source=hub&amp;utm_medium=footer&amp;utm_campaign=store_es" target="_blank" rel="noopener noreferrer">Gumroad</a>
+                <a class="social-btn" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp&amp;referrer=utm_source%3Dhub%26utm_medium%3Dfooter%26utm_campaign%3Dapp_es" target="_blank" rel="noopener noreferrer">Google Play</a>
+                <a class="social-btn" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener noreferrer">Apple Music</a>
+                <a class="social-btn" href="https://open.spotify.com/artist/13FTmj2I6k1Cp0mE8f2nvO" target="_blank" rel="noopener noreferrer">Spotify</a>
+                <a class="social-btn" href="https://volpcsinfo.github.io/utilsvolpsound/es/?utm_source=hub&amp;utm_medium=footer&amp;utm_campaign=tools_es" target="_blank" rel="noopener">Tools</a>
+                <a class="social-btn" href="../es/articles/">Guías</a>
+            </div>
+
+            <p class="home-disclaimer">Audio funcional para relajación, enfoque y enmascaramiento sonoro. No es un dispositivo médico ni sustituye la atención profesional. Mantén el volumen bajo.</p>
             <p class="copyright">© 2026 VolpSound Audio</p>
         </footer>
     </main>
+    <script src="../links.js?v=2026.12.31.2"></script>
 </body>
 </html>
