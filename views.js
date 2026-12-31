@@ -1,32 +1,45 @@
-/* VolpSound Hub — Interactive Engine for Apple Music & YouTube Views
+/* VolpSound Hub — Interactive Engine for Gumroad, Apple Music & YouTube Views (v2026.12.31.1)
  * Trust-first & conversion-focused: zero exposed creator analytics (no CTR,
- * impressions, subscriber deltas, country shares, or raw play/view counts).
- * Drives Apple Music plays, Android App installs, and Gumroad WAV downloads.
- * Zero external image dependencies · Zero dead clicks · Full RTL support.
+ * impressions, subscriber deltas, country shares, revenue, or raw play/view counts).
+ * Drives Gumroad WAV sales, Apple Music plays, and Android App installs.
+ * Pure vanilla JS · Zero npm · Unique SVG IDs · Full RTL support.
  */
 (function () {
     "use strict";
 
     var DATA = window.VOLPSOUND_DATA;
     var I18N = window.VOLPSOUND_I18N;
+    var GI18N = window.VOLPSOUND_GUMROAD_I18N || {};
     if (!DATA || !I18N) return;
 
     var lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
     var T = I18N[lang] || I18N.en;
     var EN = I18N.en;
+    var GT = GI18N[lang] || GI18N.en || {};
+    var GEN = GI18N.en || {};
     var isES = lang === "es";
     var root = document.getElementById("volp-dynamic-view");
     if (!root) return;
 
     var viewType = root.getAttribute("data-view");
+    var svgSeq = 0;
 
     function t(key) {
         return T[key] !== undefined ? T[key] : (EN[key] !== undefined ? EN[key] : key);
     }
 
+    function gt(key) {
+        return GT[key] !== undefined ? GT[key] : (GEN[key] !== undefined ? GEN[key] : key);
+    }
+
     function colorLabel(code) {
         if (T.colors && T.colors[code]) return T.colors[code];
-        return EN.colors[code] || code;
+        return (EN.colors && EN.colors[code]) || code;
+    }
+
+    function gumColorLabel(code) {
+        if (GT.colors && GT.colors[code]) return GT.colors[code];
+        return (GEN.colors && GEN.colors[code]) || code;
     }
 
     function esc(str) {
@@ -36,6 +49,11 @@
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#39;");
+    }
+
+    function gumUrl(url, slug, medium) {
+        var sep = url.indexOf("?") === -1 ? "?" : "&";
+        return url + sep + "utm_source=hub&utm_medium=" + encodeURIComponent(medium) + "&utm_campaign=" + encodeURIComponent(slug + "_" + lang);
     }
 
     function matchBand(hz, band) {
@@ -64,9 +82,11 @@
         return (hz % 1000 === 0 ? hz / 1000 : (hz / 1000).toFixed(1)) + " kHz";
     }
 
-    /* Inline SVG acoustic notch-spectrum graphic (bespoke per frequency & noise color) */
-    function renderSpectrumSvg(hz, colorCode, badgeText) {
-        var colorObj = DATA.noiseColors[colorCode] || { hex: "#38bdf8" };
+    /* Inline SVG acoustic notch-spectrum graphic harmonized with the 6-band VolpSound logo */
+    function renderSpectrumSvg(hz, colorCode, badgeText, primaryLabel) {
+        svgSeq += 1;
+        var uid = "vspec-" + svgSeq;
+        var colorObj = DATA.noiseColors[colorCode] || { hex: "#6cc2f5" };
         var strokeHex = colorObj.hex;
         var notchX = 160;
         if (hz) {
@@ -74,7 +94,7 @@
             notchX = Math.round(62 + norm * 196);
         }
         var lines = [];
-        var freqLabel = hz ? formatKhz(hz) : "Broadband";
+        var topLabel = primaryLabel || (hz ? formatKhz(hz) : "Broadband");
         for (var row = 0; row < 7; row++) {
             var baseY = 58 + row * 12;
             var amp = hz ? 24 + (row === 3 ? 6 : 0) : 0;
@@ -90,27 +110,84 @@
                     " C " + (notchX + 10) + " " + (baseY + amp) + ", " + r1 + " " + baseY + ", " + r2 + " " + baseY +
                     " L 304 " + baseY;
             } else {
-                var wave = (row % 2 === 0 ? -4 : 4);
+                var wave = (row % 2 === 0 ? -5 : 5);
                 path = "M 16 " + baseY + " Q 96 " + (baseY + wave) + ", 160 " + baseY + " T 304 " + baseY;
             }
-            var opacity = (0.14 + (row === 3 ? 0.56 : row * 0.04)).toFixed(2);
+            var opacity = (0.14 + (row === 3 ? 0.62 : row * 0.04)).toFixed(2);
             var sw = row === 3 ? "2" : "1";
-            lines.push('<path d="' + path + '" fill="none" stroke="' + (row === 3 ? strokeHex : "#94a3b8") + '" stroke-opacity="' + opacity + '" stroke-width="' + sw + '"/>');
+            lines.push('<path d="' + path + '" fill="none" stroke="' + (row === 3 ? strokeHex : "#8f99a3") + '" stroke-opacity="' + opacity + '" stroke-width="' + sw + '"/>');
         }
-        var axisLine = hz ? '<line x1="' + notchX + '" y1="22" x2="' + notchX + '" y2="152" stroke="' + strokeHex + '" stroke-opacity="0.28" stroke-dasharray="3 3"/>' : "";
+        var axisLine = hz ? '<line x1="' + notchX + '" y1="26" x2="' + notchX + '" y2="148" stroke="' + strokeHex + '" stroke-opacity="0.3" stroke-dasharray="3 3"/>' : "";
         return (
             '<svg viewBox="0 0 320 180" aria-hidden="true" focusable="false">' +
-                '<defs><linearGradient id="bg-' + (hz || 0) + '-' + esc(colorCode || "w") + '" x1="0" y1="0" x2="0" y2="1">' +
-                    '<stop offset="0%" stop-color="#0d1526"/><stop offset="100%" stop-color="#080c14"/>' +
+                '<defs><linearGradient id="' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
+                    '<stop offset="0%" stop-color="#11192a"/><stop offset="100%" stop-color="#080b12"/>' +
                 '</linearGradient></defs>' +
-                '<rect width="320" height="180" fill="url(#bg-' + (hz || 0) + '-' + esc(colorCode || "w") + ')"/>' +
+                '<rect width="320" height="180" fill="url(#' + uid + ')"/>' +
+                /* Subtle 6-band top stripe echoing official VolpSound logo */
+                '<rect x="0" y="0" width="53.3" height="3" fill="#6b4b38"/>' +
+                '<rect x="53.3" y="0" width="53.3" height="3" fill="#8b5a55"/>' +
+                '<rect x="106.6" y="0" width="53.3" height="3" fill="#a86e86"/>' +
+                '<rect x="160" y="0" width="53.3" height="3" fill="#8f99a3"/>' +
+                '<rect x="213.3" y="0" width="53.3" height="3" fill="#2d5f8d"/>' +
+                '<rect x="266.6" y="0" width="53.4" height="3" fill="#5f3b85"/>' +
                 axisLine +
                 lines.join("") +
-                '<text x="16" y="28" fill="#f1f5f9" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">' + esc(freqLabel) + '</text>' +
-                '<text x="304" y="28" text-anchor="end" fill="#8b9ab0" font-family="IBM Plex Mono, monospace" font-size="11">' + esc(badgeText) + '</text>' +
+                '<text x="16" y="30" fill="#f3f6fb" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600">' + esc(topLabel) + '</text>' +
+                '<text x="304" y="30" text-anchor="end" fill="#8b96aa" font-family="IBM Plex Mono, monospace" font-size="10.5">' + esc(badgeText) + '</text>' +
                 '<text x="16" y="164" fill="#64748b" font-family="IBM Plex Mono, monospace" font-size="9.5">4 kHz</text>' +
                 '<text x="160" y="164" text-anchor="middle" fill="#64748b" font-family="IBM Plex Mono, monospace" font-size="9.5">8 kHz</text>' +
                 '<text x="304" y="164" text-anchor="end" fill="#64748b" font-family="IBM Plex Mono, monospace" font-size="9.5">12 kHz</text>' +
+            '</svg>'
+        );
+    }
+
+    function renderPackCoverSvg(product) {
+        svgSeq += 1;
+        var uid = "vpack-" + svgSeq;
+        var colorObj = DATA.noiseColors[product.color] || { hex: "#6cc2f5" };
+        var accent = colorObj.hex;
+        var isBundle = product.category === "bundle";
+        var bars = [];
+        var palette = ["#6b4b38", "#8b5a55", "#a86e86", "#8f99a3", "#2d5f8d", "#5f3b85"];
+        for (var i = 0; i < 6; i++) {
+            var x = i * 53.34;
+            var op = isBundle ? "0.42" : "0.14";
+            bars.push('<rect x="' + x.toFixed(1) + '" y="0" width="54" height="180" fill="' + palette[i] + '" fill-opacity="' + op + '"/>');
+        }
+        var waves = [];
+        for (var r = 0; r < 5; r++) {
+            var by = 72 + r * 12;
+            var d;
+            if (product.category === "notch" || product.category === "bundle" || product.category === "free") {
+                var cx = 160;
+                var amp = (r === 2 ? 24 : 16);
+                d = "M 16 " + by + " L " + (cx - 46) + " " + by + " C " + (cx - 22) + " " + by + ", " + (cx - 12) + " " + (by + amp) + ", " + cx + " " + (by + amp) + " C " + (cx + 12) + " " + (by + amp) + ", " + (cx + 22) + " " + by + ", " + (cx + 46) + " " + by + " L 304 " + by;
+            } else {
+                var w = (r % 2 === 0 ? -7 : 7);
+                d = "M 16 " + by + " Q 88 " + (by + w) + ", 160 " + by + " T 304 " + by;
+            }
+            waves.push('<path d="' + d + '" fill="none" stroke="' + (r === 2 ? accent : "#cbd5e1") + '" stroke-opacity="' + (r === 2 ? "0.9" : "0.24") + '" stroke-width="' + (r === 2 ? "2.2" : "1") + '"/>');
+        }
+        return (
+            '<svg viewBox="0 0 320 180" aria-hidden="true" focusable="false">' +
+                '<defs><linearGradient id="' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
+                    '<stop offset="0%" stop-color="#0e1422" stop-opacity="0.65"/><stop offset="100%" stop-color="#080b12" stop-opacity="0.96"/>' +
+                '</linearGradient></defs>' +
+                '<rect width="320" height="180" fill="#080b12"/>' +
+                bars.join("") +
+                '<rect width="320" height="180" fill="url(#' + uid + ')"/>' +
+                '<rect x="0" y="0" width="53.3" height="3" fill="#6b4b38"/>' +
+                '<rect x="53.3" y="0" width="53.3" height="3" fill="#8b5a55"/>' +
+                '<rect x="106.6" y="0" width="53.3" height="3" fill="#a86e86"/>' +
+                '<rect x="160" y="0" width="53.3" height="3" fill="#8f99a3"/>' +
+                '<rect x="213.3" y="0" width="53.3" height="3" fill="#2d5f8d"/>' +
+                '<rect x="266.6" y="0" width="53.4" height="3" fill="#5f3b85"/>' +
+                waves.join("") +
+                '<text x="16" y="30" fill="#f3f6fb" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">' + esc(product.hzLabel) + '</text>' +
+                '<text x="304" y="30" text-anchor="end" fill="' + accent + '" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">' + esc(product.price) + '</text>' +
+                '<text x="16" y="162" fill="#94a3b8" font-family="IBM Plex Mono, monospace" font-size="10">' + esc(product.tracks + " " + gt("tracks")) + '</text>' +
+                '<text x="304" y="162" text-anchor="end" fill="#94a3b8" font-family="IBM Plex Mono, monospace" font-size="10">' + esc(product.lengthLabel) + '</text>' +
             '</svg>'
         );
     }
@@ -155,8 +232,8 @@
     }
 
     function renderEcosystemSection(context) {
-        var freeUrl = DATA.meta.gumroadFreeUrl + "?utm_source=hub&utm_medium=" + context + "&utm_campaign=free-sampler_" + lang;
-        var storeUrl = DATA.meta.gumroadStoreUrl + "?utm_source=hub&utm_medium=" + context + "&utm_campaign=store_" + lang;
+        var freeUrl = gumUrl(DATA.meta.gumroadFreeUrl, "free-sampler", context);
+        var storeUrl = gumUrl(DATA.meta.gumroadStoreUrl, "store", context);
         var playUrl = DATA.meta.playUrl + "&referrer=" + encodeURIComponent("utm_source=hub&utm_medium=" + context + "&utm_campaign=app_" + lang);
         var guideUrl = DATA.meta.kindleBridgeUrl + "?utm_source=hub&utm_medium=" + context + "&utm_campaign=guia_" + lang;
         var appFeatures = (T.ecoAppFeatures || EN.ecoAppFeatures).map(function (f) {
@@ -198,7 +275,7 @@
     }
 
     function renderStartPathPanel(context) {
-        var freeUrl = DATA.meta.gumroadFreeUrl + "?utm_source=hub&utm_medium=" + context + "&utm_campaign=quick-free_" + lang;
+        var freeUrl = gumUrl(DATA.meta.gumroadFreeUrl, "quick-free", context);
         var playUrl = DATA.meta.playUrl + "&referrer=" + encodeURIComponent("utm_source=hub&utm_medium=" + context + "&utm_campaign=quick-app_" + lang);
         var appleUrl = DATA.meta.artistUrl;
         return (
@@ -218,7 +295,7 @@
                         '<a class="icon-btn" href="' + esc(playUrl) + '" target="_blank" rel="noopener noreferrer">Google Play &#8599;</a>' +
                     '</div>' +
                 '</div>' +
-                '<div class="cta-row" style="justify-content:flex-start;margin-top:1.1rem;">' +
+                '<div class="cta-row" style="justify-content:flex-start;margin-top:1.15rem;">' +
                     '<a class="cta-btn primary" href="' + esc(isES ? playUrl : freeUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(isES ? t("ecoAppBtn") : t("ecoFreeBtn")) + '</a>' +
                     '<a class="cta-btn secondary" href="' + esc(appleUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(t("listenApple")) + '</a>' +
                 '</div>' +
@@ -227,55 +304,167 @@
     }
 
     /* ============================================================
-     * APPLE MUSIC VIEW (Trust & Conversion First — No Raw Stats)
+     * GUMROAD STOREFRONT VIEW (Filterable 8-Pack WAV Catalog)
+     * ============================================================ */
+    function initGumroadView() {
+        var grid = document.getElementById("gr-grid");
+        var toolbar = document.getElementById("gr-toolbar");
+        if (!grid || !toolbar) return;
+
+        var state = { cat: "all", search: "", sort: "featured" };
+        var PRODUCTS = DATA.gumroadProducts || [];
+
+        toolbar.innerHTML =
+            '<div class="filter-row">' +
+                '<div class="segmented" role="tablist">' +
+                    '<button type="button" class="seg-btn active" data-gcat="all">' + esc(gt("all")) + ' (' + PRODUCTS.length + ')</button>' +
+                    '<button type="button" class="seg-btn" data-gcat="free">' + esc(gt("free")) + '</button>' +
+                    '<button type="button" class="seg-btn" data-gcat="bundle">' + esc(gt("bundle")) + '</button>' +
+                    '<button type="button" class="seg-btn" data-gcat="notch">' + esc(gt("notch")) + '</button>' +
+                    '<button type="button" class="seg-btn" data-gcat="ambient">' + esc(gt("ambient")) + '</button>' +
+                '</div>' +
+                '<div class="search-sort-group">' +
+                    '<input type="search" id="gr-search" class="search-input" placeholder="' + esc(gt("searchPh")) + '" aria-label="' + esc(gt("searchPh")) + '">' +
+                    '<select id="gr-sort" class="sort-select" aria-label="Sort">' +
+                        '<option value="featured">' + esc(gt("sortFeatured")) + '</option>' +
+                        '<option value="price-asc">' + esc(gt("sortPriceAsc")) + '</option>' +
+                        '<option value="price-desc">' + esc(gt("sortPriceDesc")) + '</option>' +
+                    '</select>' +
+                '</div>' +
+            '</div>';
+
+        function reset() {
+            state = { cat: "all", search: "", sort: "featured" };
+            toolbar.querySelectorAll("[data-gcat]").forEach(function (b) {
+                b.classList.toggle("active", b.getAttribute("data-gcat") === "all");
+            });
+            var s = document.getElementById("gr-search");
+            if (s) s.value = "";
+            var sort = document.getElementById("gr-sort");
+            if (sort) sort.value = "featured";
+            render();
+        }
+
+        function render() {
+            var filtered = PRODUCTS.filter(function (p) {
+                if (state.cat !== "all" && p.category !== state.cat) return false;
+                if (state.search) {
+                    var hay = (p.titleEn + " " + p.titleEs + " " + p.descEn + " " + p.descEs + " " + p.hzLabel + " " + p.slug + " " + p.price).toLowerCase();
+                    if (hay.indexOf(state.search) === -1) return false;
+                }
+                return true;
+            });
+
+            if (state.sort === "price-asc") {
+                filtered.sort(function (a, b) { return a.priceNum - b.priceNum || a.order - b.order; });
+            } else if (state.sort === "price-desc") {
+                filtered.sort(function (a, b) { return b.priceNum - a.priceNum || a.order - b.order; });
+            } else {
+                filtered.sort(function (a, b) { return a.order - b.order; });
+            }
+
+            var summary = document.getElementById("gr-summary");
+            var hasActive = state.cat !== "all" || state.search !== "";
+            if (summary) {
+                summary.innerHTML =
+                    '<span>' + esc(gt("showing")) + ' <strong class="mono">' + filtered.length + '</strong> ' + esc(gt("of")) + ' <span class="mono">' + PRODUCTS.length + '</span> ' + esc(gt("packs")) + '</span>' +
+                    (hasActive ? '<button type="button" class="text-action-btn" id="gr-reset">' + esc(gt("clear")) + '</button>' : '');
+                var rb = document.getElementById("gr-reset");
+                if (rb) rb.addEventListener("click", reset);
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="empty-state"><p>' + esc(gt("noResults")) + '</p><button type="button" class="cta-btn secondary" id="gr-empty-reset">' + esc(gt("clear")) + '</button></div>';
+                var er = document.getElementById("gr-empty-reset");
+                if (er) er.addEventListener("click", reset);
+                return;
+            }
+
+            grid.innerHTML = filtered.map(function (p) {
+                var title = isES ? p.titleEs : p.titleEn;
+                var desc = isES ? p.descEs : p.descEn;
+                var href = gumUrl(p.url, p.slug, "gumroad");
+                return (
+                    '<article class="product-card">' +
+                        '<div class="product-cover">' + renderPackCoverSvg(p) + '</div>' +
+                        '<div class="product-body">' +
+                            '<div class="product-meta">' + esc(p.format) + ' · ' + esc(p.tracks + " " + gt("tracks")) + ' · ' + esc(gumColorLabel(p.color)) + '</div>' +
+                            '<h3 class="product-title">' + esc(title) + '</h3>' +
+                            '<p class="product-desc">' + esc(desc) + '</p>' +
+                            (p.slug === "all-access" ? '<div class="offer-save">' + esc(gt("saveNote")) + '</div>' : '') +
+                            '<div class="product-foot">' +
+                                '<span class="product-price">' + esc(p.price) + ' USD</span>' +
+                                '<div class="media-action-secondary-group">' +
+                                    '<button type="button" class="icon-btn" data-copy-url="' + esc(p.url) + '">' + esc(gt("copy")) + '</button>' +
+                                    '<a class="media-action-primary" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(gt("openPack")) + ' &#8599;</a>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</article>'
+                );
+            }).join("");
+
+            bindCopyButtons(grid);
+        }
+
+        toolbar.querySelectorAll("[data-gcat]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                state.cat = btn.getAttribute("data-gcat");
+                toolbar.querySelectorAll("[data-gcat]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+                render();
+            });
+        });
+
+        var searchEl = document.getElementById("gr-search");
+        if (searchEl) {
+            searchEl.addEventListener("input", function () {
+                state.search = searchEl.value.trim().toLowerCase();
+                render();
+            });
+        }
+
+        var sortEl = document.getElementById("gr-sort");
+        if (sortEl) {
+            sortEl.addEventListener("change", function () {
+                state.sort = sortEl.value;
+                render();
+            });
+        }
+
+        render();
+    }
+
+    /* ============================================================
+     * APPLE MUSIC VIEW (Trust & Conversion First — Zero Raw Stats)
      * ============================================================ */
     function initAppleMusicView() {
-        var state = {
-            tab: "all",       // all | top | singles | colors
-            band: "all",      // all | low | mid | high | ultra
-            color: "all",     // all | pink | silver | ...
-            freq: null,       // specific Hz clicked from popular list
-            search: "",
-            sort: "featured"  // featured | freq
-        };
-
-        var topSingles = DATA.appleMusicSingles.filter(function (s) { return s.rank != null && s.rank <= 6; })
-            .sort(function (a, b) { return a.rank - b.rank; });
+        var state = { tab: "all", band: "all", color: "all", freq: null, search: "", sort: "featured" };
+        var topSingles = DATA.appleMusicSingles
+            .filter(function (s) { return s.popularRank != null && s.popularRank <= 6; })
+            .sort(function (a, b) { return a.popularRank - b.popularRank; });
 
         function buildItems() {
             var list = [];
             DATA.appleMusicSingles.forEach(function (s) {
                 list.push({
-                    kind: "single",
-                    hz: s.hz,
-                    color: null,
-                    rank: s.rank || 99,
-                    isPopular: s.rank != null && s.rank <= 6,
-                    title: s.label,
-                    url: s.url,
-                    ytUrl: getYtUrlById(s.ytId),
-                    colorMix: !!s.colorMix
+                    kind: "single", hz: s.hz, color: null, rank: s.popularRank || 99,
+                    isPopular: s.popularRank != null && s.popularRank <= 6,
+                    title: s.label, url: s.url, ytUrl: getYtUrlById(s.ytId)
                 });
             });
             DATA.appleMusicColorTracks.forEach(function (c) {
                 var cName = colorLabel(c.color);
                 var khz = formatKhz(c.hz);
                 list.push({
-                    kind: "color",
-                    hz: c.hz,
-                    color: c.color,
-                    rank: 150,
-                    isPopular: false,
-                    title: cName + " · " + khz,
-                    url: c.url,
-                    ytUrl: null,
-                    colorMix: false
+                    kind: "color", hz: c.hz, color: c.color, rank: 150, isPopular: false,
+                    title: cName + " · " + khz, url: c.url, ytUrl: null
                 });
             });
             return list;
         }
 
         var ALL_ITEMS = buildItems();
+        var COLOR_KEYS = ["brown", "pink", "silver", "blue", "violet", "green", "white"];
 
         function renderShell() {
             var popularButtonsHtml = topSingles.map(function (s, idx) {
@@ -291,7 +480,7 @@
             }).join("");
 
             var colorChips = '<button type="button" class="filter-chip active" data-color="all">' + esc(t("colorAll")) + '</button>' +
-                Object.keys(DATA.noiseColors).map(function (c) {
+                COLOR_KEYS.map(function (c) {
                     return '<button type="button" class="filter-chip" data-color="' + c + '">' + esc(colorLabel(c)) + '</button>';
                 }).join("");
 
@@ -347,7 +536,7 @@
                                 '<button type="button" class="filter-chip" data-band="ultra">' + esc(t("bandUltra")) + '</button>' +
                             '</div>' +
                         '</div>' +
-                        '<div class="filter-row" id="am-color-row" style="display:flex;">' +
+                        '<div class="filter-row" id="am-color-row">' +
                             '<div class="filter-chips" id="am-color-chips">' + colorChips + '</div>' +
                         '</div>' +
                     '</div>' +
@@ -488,7 +677,7 @@
 
             grid.innerHTML = filtered.map(function (item) {
                 var isColor = item.kind === "color";
-                var hex = isColor ? (DATA.noiseColors[item.color] ? DATA.noiseColors[item.color].hex : "#38bdf8") : "#38bdf8";
+                var hex = isColor ? (DATA.noiseColors[item.color] ? DATA.noiseColors[item.color].hex : "#6cc2f5") : "#6cc2f5";
                 var kickerParts = [];
                 if (isColor) {
                     kickerParts.push(esc(t("individualSong")));
@@ -533,27 +722,11 @@
     }
 
     /* ============================================================
-     * YOUTUBE VIEW (Trust & Conversion First — No Raw Stats)
+     * YOUTUBE VIEW (Trust & Conversion First — Zero Raw Stats)
      * ============================================================ */
     function initYouTubeView() {
-        var state = {
-            format: "all",     // all | 10h | 1h | short
-            langFilter: "all", // all | en | es
-            freq: null,
-            search: "",
-            sort: "featured"   // featured | longest | newest
-        };
-
-        var pickFreqs = DATA.youtubeFrequencies.slice(0, 10);
-
-        function parseDurSec(dur) {
-            if (!dur) return 0;
-            var s = String(dur).trim();
-            if (s.indexOf("h") !== -1) return parseFloat(s) * 3600;
-            if (s.indexOf("m") !== -1) return parseFloat(s) * 60;
-            if (s.indexOf("s") !== -1) return parseFloat(s);
-            return 0;
-        }
+        var state = { format: "all", langFilter: "all", freq: null, search: "", sort: "featured" };
+        var pickFreqs = DATA.priorityFrequencies || [];
 
         function renderShell() {
             var freqButtonsHtml = pickFreqs.map(function (f) {
@@ -689,15 +862,14 @@
         }
 
         function resetYtFilters() {
-            state.format = "all";
-            state.langFilter = "all";
-            state.freq = null;
-            state.search = "";
+            state = { format: "all", langFilter: "all", freq: null, search: "", sort: "featured" };
             root.querySelectorAll("[data-format]").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-format") === "all"); });
             root.querySelectorAll("[data-vlang]").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-vlang") === "all"); });
             root.querySelectorAll("[data-yt-hz]").forEach(function (b) { b.classList.remove("active"); });
             var s = document.getElementById("yt-search");
             if (s) s.value = "";
+            var sl = document.getElementById("yt-sort");
+            if (sl) sl.value = "featured";
             renderVideoGrid();
         }
 
@@ -714,11 +886,11 @@
             });
 
             if (state.sort === "longest") {
-                filtered.sort(function (a, b) { return parseDurSec(b.dur) - parseDurSec(a.dur) || b.hours - a.hours; });
+                filtered.sort(function (a, b) { return b.durSec - a.durSec || a.featuredOrder - b.featuredOrder; });
             } else if (state.sort === "newest") {
                 filtered.sort(function (a, b) { return b.date.localeCompare(a.date); });
             } else {
-                filtered.sort(function (a, b) { return b.hours - a.hours; });
+                filtered.sort(function (a, b) { return a.featuredOrder - b.featuredOrder; });
             }
 
             var matchAppleLink = state.freq ? getSingleUrl(state.freq) : null;
@@ -780,7 +952,9 @@
         renderShell();
     }
 
-    if (viewType === "apple-music") {
+    if (viewType === "gumroad") {
+        initGumroadView();
+    } else if (viewType === "apple-music") {
         initAppleMusicView();
     } else if (viewType === "youtube") {
         initYouTubeView();

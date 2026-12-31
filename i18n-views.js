@@ -683,3 +683,104 @@ window.VOLPSOUND_I18N = {
         volumeNote: "Håll låg volym. Inte en medicinteknisk produkt."
     }
 };
+
+/* Localized Gumroad Storefront UI strings (16 languages) */
+window.VOLPSOUND_GUMROAD_I18N = {
+    en: {
+        all: "All packs", free: "Free ($0+)", bundle: "All-Access", notch: "Acoustic Notch", ambient: "Ambient & Rain",
+        tracks: "tracks", openPack: "Get pack", copy: "Copy", copied: "Copied", showing: "Showing", of: "of", packs: "packs",
+        saveNote: "Save $20.01 (50%) vs $40.00", searchPh: "Search pack, kHz or noise...", sortFeatured: "Sort: Recommended", sortPriceAsc: "Sort: Price low–high", sortPriceDesc: "Sort: Price high–low", clear: "Clear filters", noResults: "No packs match your filter.",
+        colors: { blue: "Blue", silver: "Silver", brown: "Brown", violet: "Violet", pink: "Pink", green: "Green", umber: "Ambient" }
+    },
+    es: {
+        all: "Todos", free: "Gratis ($0+)", bundle: "All-Access", notch: "Notch Acústico", ambient: "Ambiente y Lluvia",
+        tracks: "pistas", openPack: "Ver pack", copy: "Copiar", copied: "Copiado", showing: "Mostrando", of: "de", packs: "packs",
+        saveNote: "Ahorra $20.01 (50%) vs $40.00", searchPh: "Buscar pack, kHz o ruido...", sortFeatured: "Orden: Recomendados", sortPriceAsc: "Orden: Precio menor", sortPriceDesc: "Orden: Precio mayor", clear: "Limpiar filtros", noResults: "No hay packs con ese filtro.",
+        colors: { blue: "Azul", silver: "Plateado", brown: "Marrón", violet: "Violeta", pink: "Rosa", green: "Verde", umber: "Ambiente" }
+    },
+    de: {
+        all: "Alle Pakete", free: "Gratis ($0+)", bundle: "Komplettpaket", notch: "Notch-Filter", ambient: "Ambiente & Regen",
+        tracks: "Tracks", openPack: "Paket öffnen", copy: "Kopieren", copied: "Kopiert", showing: "Angezeigt", of: "von", packs: "Paketen",
+        saveNote: "20,01 $ (50 %) sparen vs. 40,00 $", searchPh: "Paket, kHz oder Rauschen...", sortFeatured: "Sortierung: Empfohlen", sortPriceAsc: "Preis aufsteigend", sortPriceDesc: "Preis absteigend", clear: "Filter löschen", noResults: "Keine Pakete gefunden.",
+        colors: { blue: "Blau", silver: "Silber", brown: "Braun", violet: "Violett", pink: "Rosa", green: "Grün", umber: "Ambiente" }
+    },
+    fr: {
+        all: "Tous", free: "Gratuit ($0+)", bundle: "Pack complet", notch: "Notch acoustique", ambient: "Ambiance & Pluie",
+        tracks: "pistes", openPack: "Voir le pack", copy: "Copier", copied: "Copié", showing: "Affichage", of: "sur", packs: "packs",
+        saveNote: "Économisez 20,01 $ (50 %) vs 40,00 $", searchPh: "Rechercher un pack ou kHz...", sortFeatured: "Tri : Recommandé", sortPriceAsc: "Prix croissant", sortPriceDesc: "Prix décroissant", clear: "Réinitialiser", noResults: "Aucun pack trouvé.",
+        colors: { blue: "Bleu", silver: "Argent", brown: "Marron", violet: "Violet", pink: "Rose", green: "Vert", umber: "Ambiance" }
+    },
+    it: {
+        all: "Tutti", free: "Gratis ($0+)", bundle: "Bundle completo", notch: "Notch acustico", ambient: "Ambiente e Pioggia",
+        tracks: "tracce", openPack: "Apri pack", copy: "Copia", copied: "Copiato", showing: "Mostrati", of: "di", packs: "pack",
+        saveNote: "Risparmia 20,01 $ (50%) vs 40,00 $", searchPh: "Cerca pack, kHz o rumore...", sortFeatured: "Ordine: Consigliati", sortPriceAsc: "Prezzo crescente", sortPriceDesc: "Prezzo decrescente", clear: "Reimposta", noResults: "Nessun pack trovato.",
+        colors: { blue: "Blu", silver: "Argento", brown: "Marrone", violet: "Viola", pink: "Rosa", green: "Verde", umber: "Ambiente" }
+    },
+    pt: {
+        all: "Todos", free: "Grátis ($0+)", bundle: "Pacote completo", notch: "Notch acústico", ambient: "Ambiente e Chuva",
+        tracks: "faixas", openPack: "Ver pacote", copy: "Copiar", copied: "Copiado", showing: "Mostrando", of: "de", packs: "pacotes",
+        saveNote: "Economize $20,01 (50%) vs $40,00", searchPh: "Buscar pacote, kHz ou ruído...", sortFeatured: "Ordem: Destaques", sortPriceAsc: "Menor preço", sortPriceDesc: "Maior preço", clear: "Limpar filtros", noResults: "Nenhum pacote encontrado.",
+        colors: { blue: "Azul", silver: "Prata", brown: "Marrom", violet: "Violeta", pink: "Rosa", green: "Verde", umber: "Ambiente" }
+    },
+    ja: {
+        all: "すべて", free: "無料 ($0+)", bundle: "バンドル", notch: "ノッチ", ambient: "環境音・雨",
+        tracks: "トラック", openPack: "詳細を見る", copy: "コピー", copied: "完了", showing: "表示", of: "/", packs: "パック",
+        saveNote: "$40.00 → $19.99 (50%OFF)", searchPh: "パック・kHz・ノイズを検索...", sortFeatured: "並び替え: おすすめ", sortPriceAsc: "価格の安い順", sortPriceDesc: "価格の高い順", clear: "クリア", noResults: "該当するパックがありません。",
+        colors: { blue: "ブルー", silver: "シルバー", brown: "ブラウン", violet: "バイオレット", pink: "ピンク", green: "グリーン", umber: "アンビエント" }
+    },
+    ko: {
+        all: "전체", free: "무료 ($0+)", bundle: "올액세스", notch: "노치 필터", ambient: "앰비언트·빗소리",
+        tracks: "트랙", openPack: "팩 보기", copy: "복사", copied: "복사됨", showing: "표시", of: "/", packs: "팩",
+        saveNote: "$40.00 대비 $20.01 (50%) 절약", searchPh: "팩, kHz, 노이즈 검색...", sortFeatured: "정렬: 추천", sortPriceAsc: "낮은 가격순", sortPriceDesc: "높은 가격순", clear: "초기화", noResults: "조건에 맞는 팩이 없습니다.",
+        colors: { blue: "블루", silver: "실버", brown: "브라운", violet: "바이올렛", pink: "핑크", green: "그린", umber: "앰비언트" }
+    },
+    ar: {
+        all: "الكل", free: "مجاني ($0+)", bundle: "الحزمة الشاملة", notch: "نوتش صوتي", ambient: "أجواء ومطر",
+        tracks: "مقاطع", openPack: "فتح الحزمة", copy: "نسخ", copied: "تم النسخ", showing: "عرض", of: "من", packs: "حزمة",
+        saveNote: "وفّر 20.01$ (50%) مقارنة بـ 40.00$", searchPh: "ابحث عن حزمة أو kHz...", sortFeatured: "الترتيب: مميز", sortPriceAsc: "السعر: الأقل أولًا", sortPriceDesc: "السعر: الأعلى أولًا", clear: "مسح الفلاتر", noResults: "لا توجد حزم مطابقة.",
+        colors: { blue: "أزرق", silver: "فضي", brown: "بني", violet: "بنفسجي", pink: "وردي", green: "أخضر", umber: "أجواء" }
+    },
+    tr: {
+        all: "Tümü", free: "Ücretsiz ($0+)", bundle: "Tüm Erişim", notch: "Akustik Notch", ambient: "Ortam & Yağmur",
+        tracks: "parça", openPack: "Paketi aç", copy: "Kopyala", copied: "Kopyalandı", showing: "Gösterilen", of: "/", packs: "paket",
+        saveNote: "$40.00 yerine $19.99 (%50 indirim)", searchPh: "Paket, kHz veya gürültü ara...", sortFeatured: "Sırala: Önerilen", sortPriceAsc: "Fiyat: Artan", sortPriceDesc: "Fiyat: Azalan", clear: "Temizle", noResults: "Eşleşen paket yok.",
+        colors: { blue: "Mavi", silver: "Gümüş", brown: "Kahverengi", violet: "Menekşe", pink: "Pembe", green: "Yeşil", umber: "Ortam" }
+    },
+    ru: {
+        all: "Все паки", free: "Бесплатно ($0+)", bundle: "Полный доступ", notch: "Нотч-фильтр", ambient: "Эмбиент и дождь",
+        tracks: "треков", openPack: "Открыть пак", copy: "Копировать", copied: "Скопировано", showing: "Показано", of: "из", packs: "паков",
+        saveNote: "Экономия $20.01 (50%) вместо $40.00", searchPh: "Поиск пака, kHz или шума...", sortFeatured: "Сортировка: Рекомендуемые", sortPriceAsc: "Сначала дешевле", sortPriceDesc: "Сначала дороже", clear: "Сброс", noResults: "Подходящих паков нет.",
+        colors: { blue: "Синий", silver: "Серебро", brown: "Коричневый", violet: "Фиолетовый", pink: "Розовый", green: "Зелёный", umber: "Эмбиент" }
+    },
+    nl: {
+        all: "Alle pakketten", free: "Gratis ($0+)", bundle: "All-Access", notch: "Akoestische notch", ambient: "Sfeer & Regen",
+        tracks: "tracks", openPack: "Bekijk pakket", copy: "Kopieer", copied: "Gekopieerd", showing: "Getoond", of: "van", packs: "pakketten",
+        saveNote: "Bespaar $20,01 (50%) t.o.v. $40,00", searchPh: "Zoek pakket, kHz of ruis...", sortFeatured: "Sorteer: Aanbevolen", sortPriceAsc: "Prijs laag–hoog", sortPriceDesc: "Prijs hoog–laag", clear: "Wis filters", noResults: "Geen pakketten gevonden.",
+        colors: { blue: "Blauw", silver: "Zilver", brown: "Bruin", violet: "Violet", pink: "Roze", green: "Groen", umber: "Sfeer" }
+    },
+    el: {
+        all: "Όλα", free: "Δωρεάν ($0+)", bundle: "Πλήρης πρόσβαση", notch: "Ακουστικό notch", ambient: "Περιβάλλον & Βροχή",
+        tracks: "κομμάτια", openPack: "Άνοιγμα", copy: "Αντιγραφή", copied: "Αντιγράφηκε", showing: "Εμφάνιση", of: "από", packs: "πακέτα",
+        saveNote: "Εξοικονομήστε $20.01 (50%) έναντι $40.00", searchPh: "Αναζήτηση πακέτου ή kHz...", sortFeatured: "Ταξινόμηση: Προτεινόμενα", sortPriceAsc: "Τιμή αύξουσα", sortPriceDesc: "Τιμή φθίνουσα", clear: "Εκκαθάριση", noResults: "Δεν βρέθηκαν πακέτα.",
+        colors: { blue: "Μπλε", silver: "Ασημί", brown: "Καφέ", violet: "Βιολετί", pink: "Ροζ", green: "Πράσινο", umber: "Περιβάλλον" }
+    },
+    hi: {
+        all: "सभी पैक", free: "मुफ़्त ($0+)", bundle: "ऑल-एक्सेस", notch: "नॉच फ़िल्टर", ambient: "एम्बिएंट व बारिश",
+        tracks: "ट्रैक", openPack: "पैक खोलें", copy: "कॉपी", copied: "कॉपी हो गया", showing: "दिखा रहे हैं", of: "/", packs: "पैक",
+        saveNote: "$40.00 पर $20.01 (50%) बचाएँ", searchPh: "पैक, kHz या नॉइज़ खोजें...", sortFeatured: "क्रम: सुझाए गए", sortPriceAsc: "कीमत: कम से अधिक", sortPriceDesc: "कीमत: अधिक से कम", clear: "फ़िल्टर हटाएँ", noResults: "कोई पैक नहीं मिला।",
+        colors: { blue: "नीला", silver: "सिल्वर", brown: "भूरा", violet: "बैंगनी", pink: "गुलाबी", green: "हरा", umber: "एम्बिएंट" }
+    },
+    zh: {
+        all: "全部音效包", free: "免费 ($0+)", bundle: "全套合集", notch: "声学陷波", ambient: "环境与雨声",
+        tracks: "音轨", openPack: "查看音效包", copy: "复制", copied: "已复制", showing: "显示", of: "/", packs: "套",
+        saveNote: "相比单买 $40.00 立省 $20.01 (50%)", searchPh: "搜索音效包、kHz 或噪音...", sortFeatured: "排序：推荐", sortPriceAsc: "价格：从低到高", sortPriceDesc: "价格：从高到低", clear: "清除筛选", noResults: "没有匹配的音效包。",
+        colors: { blue: "蓝色", silver: "银白", brown: "棕色", violet: "紫色", pink: "粉红", green: "绿色", umber: "环境" }
+    },
+    sv: {
+        all: "Alla paket", free: "Gratis ($0+)", bundle: "All-Access", notch: "Akustisk notch", ambient: "Miljö & Regn",
+        tracks: "spår", openPack: "Visa paket", copy: "Kopiera", copied: "Kopierad", showing: "Visar", of: "av", packs: "paket",
+        saveNote: "Spara $20,01 (50%) jfr $40,00", searchPh: "Sök paket, kHz eller brus...", sortFeatured: "Sortera: Rekommenderade", sortPriceAsc: "Pris lågt–högt", sortPriceDesc: "Pris högt–lågt", clear: "Rensa filter", noResults: "Inga paket hittades.",
+        colors: { blue: "Blå", silver: "Silver", brown: "Brun", violet: "Violett", pink: "Rosa", green: "Grön", umber: "Miljö" }
+    }
+};
+

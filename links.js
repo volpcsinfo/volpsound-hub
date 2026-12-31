@@ -1,5 +1,56 @@
-// Multilingual static route navigation & device-aware CTA bar
+/* VolpSound Hub — Multilingual route navigation & compact Smart CTA bar (v2026.12.31.2)
+ * Pure vanilla JS · Zero npm · Preserves query/hash across language switches.
+ * Strategy routing:
+ *   ES: Android App ($2.99/mo freemium) + 7-Night Kindle Guide + YouTube
+ *   EN & other 14 langs: Free WAV Pack ($0+) + Apple Music + YouTube
+ *   Android (non-ES): Android App + Free WAV Pack ($0+)
+ */
 (function initLanguageNavigation() {
+    var inPreviewFrame = false;
+    try {
+        inPreviewFrame = window.self !== window.top && window.location.pathname.indexOf("/volpsound-hub/") === 0;
+    } catch (e) {}
+
+    function resolvePreviewUrl(rawHref) {
+        if (!inPreviewFrame || !rawHref) return rawHref;
+        try {
+            var u = new URL(rawHref, window.location.href);
+            if (u.origin !== window.location.origin) return rawHref;
+            if (u.pathname.indexOf("/volpsound-hub/") !== 0) return rawHref;
+            if (!/\.[a-z0-9]+$/i.test(u.pathname)) {
+                var p = u.pathname.endsWith("/") ? u.pathname : (u.pathname + "/");
+                u.pathname = p + "index.html";
+            }
+            return u.pathname + u.search + u.hash;
+        } catch (err) {
+            return rawHref;
+        }
+    }
+
+    if (inPreviewFrame) {
+        try {
+            window.parent.postMessage({
+                type: "volpsound-hub-nav",
+                pathname: window.location.pathname
+            }, window.location.origin);
+        } catch (err) {}
+
+        document.addEventListener("click", function (e) {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+            if (!a) return;
+            var target = a.getAttribute("target");
+            if (target && target !== "_self") return;
+            var href = a.getAttribute("href");
+            if (!href || href.charAt(0) === "#" || /^(https?:|mailto:|tel:|javascript:)/i.test(href)) return;
+            var resolved = resolvePreviewUrl(href);
+            if (resolved && resolved !== href) {
+                e.preventDefault();
+                window.location.href = resolved;
+            }
+        });
+    }
+
     var selector = document.getElementById("language-selector");
     if (!selector) return;
 
@@ -8,22 +59,19 @@
         var selectedOption = e.target.options[e.target.selectedIndex];
         var lang = selectedOption ? selectedOption.getAttribute("data-lang") : null;
         if (lang) {
-            try {
-                localStorage.setItem("volpsound_lang", lang);
-            } catch (err) {}
+            try { localStorage.setItem("volpsound_lang", lang); } catch (err) {}
         }
         if (targetUrl) {
-            window.location.href = targetUrl + window.location.search + window.location.hash;
+            var next = targetUrl + window.location.search + window.location.hash;
+            window.location.href = inPreviewFrame ? resolvePreviewUrl(next) : next;
         }
     });
 })();
 
-// VolpSound Smart CTA routing (localized in 16 languages, honors ES/EN strategy & RTL)
-// ES: Android App ($2.99/mo freemium) + Kindle Guide / YouTube
-// EN & others: Gumroad Free Starter Pack ($0+) + Apple Music artist / YouTube
 (function initSmartCTARouting() {
     var SOURCE = "hub";
-    var DISMISS_KEY = "volp_cta_bar_dismissed_v2";
+    var DISMISS_KEY = "volp_cta_bar_dismissed_v3";
+
     var PLAY_LBL = {
         en: "Android App ($2.99/mo)", es: "App Android ($2.99/mes)", de: "Android-App", fr: "App Android",
         it: "App Android", pt: "App Android", nl: "Android-app", tr: "Android Uygulama",
@@ -31,10 +79,10 @@
         ar: "تطبيق Android", zh: "Android 应用", hi: "Android ऐप", sv: "Android-app"
     };
     var FREE_LBL = {
-        en: "Free WAV Pack ($0+)", es: "Pack WAV Gratis ($0+)", de: "Gratis-WAV-Paket ($0+)", fr: "Pack WAV gratuit ($0+)",
-        it: "Pack WAV gratis ($0+)", pt: "Pacote WAV grátis ($0+)", nl: "Gratis WAV-pakket ($0+)", tr: "Ücretsiz WAV ($0+)",
-        ru: "Бесплатный WAV ($0+)", ko: "무료 WAV 팩 ($0+)", ja: "無料WAVパック ($0+)", el: "Δωρεάν WAV ($0+)",
-        ar: "حزمة WAV مجانية ($0+)", zh: "免费 WAV 包 ($0+)", hi: "मुफ़्त WAV पैक ($0+)", sv: "Gratis WAV-paket ($0+)"
+        en: "Free WAV Pack ($0+)", es: "Pack WAV Gratis ($0+)", de: "Gratis-WAV ($0+)", fr: "Pack WAV gratuit ($0+)",
+        it: "WAV gratis ($0+)", pt: "WAV grátis ($0+)", nl: "Gratis WAV ($0+)", tr: "Ücretsiz WAV ($0+)",
+        ru: "Бесплатный WAV ($0+)", ko: "무료 WAV ($0+)", ja: "無料WAV ($0+)", el: "Δωρεάν WAV ($0+)",
+        ar: "WAV مجاني ($0+)", zh: "免费 WAV ($0+)", hi: "मुफ़्त WAV ($0+)", sv: "Gratis WAV ($0+)"
     };
     var GUIDE_LBL = {
         en: "Kindle Guide", es: "Guía 7 Noches", de: "Guide", fr: "Guide", it: "Guida", pt: "Guia",
@@ -67,7 +115,6 @@
     var youtubeUrl = "https://youtube.com/@volpsound?sub_confirmation=1";
 
     function applyToDOM() {
-        // Append UTM referrer to Google Play links missing it
         document.querySelectorAll('a[href*="play.google.com/store/apps/details?id=com.volpcs.volptasksapp"]').forEach(function (a) {
             if (a.href.indexOf("referrer=") === -1) a.href = playUrl;
         });
