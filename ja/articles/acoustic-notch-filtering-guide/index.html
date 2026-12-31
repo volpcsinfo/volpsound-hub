@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ノッチフィルタ解説（4–12 kHz） | VolpSound</title>
+    <meta name="description" content="4.0〜12.0 kHzのノッチフィルタの仕組み、非圧縮WAVを選ぶ理由、周波数帯ごとの選び方を解説します。">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#080b12">
+    <link rel="canonical" href="https://volpcsinfo.github.io/volpsound-hub/ja/articles/acoustic-notch-filtering-guide/">
+    <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/volpsound-hub/articles/acoustic-notch-filtering-guide/">
+    <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/volpsound-hub/es/articles/acoustic-notch-filtering-guide/">
+    <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/volpsound-hub/de/articles/acoustic-notch-filtering-guide/">
+    <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/volpsound-hub/fr/articles/acoustic-notch-filtering-guide/">
+    <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/volpsound-hub/it/articles/acoustic-notch-filtering-guide/">
+    <link rel="alternate" hreflang="pt" href="https://volpcsinfo.github.io/volpsound-hub/pt/articles/acoustic-notch-filtering-guide/">
+    <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/volpsound-hub/ja/articles/acoustic-notch-filtering-guide/">
+    <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/volpsound-hub/ko/articles/acoustic-notch-filtering-guide/">
+    <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/volpsound-hub/ar/articles/acoustic-notch-filtering-guide/">
+    <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/volpsound-hub/tr/articles/acoustic-notch-filtering-guide/">
+    <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/volpsound-hub/ru/articles/acoustic-notch-filtering-guide/">
+    <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/volpsound-hub/nl/articles/acoustic-notch-filtering-guide/">
+    <link rel="alternate" hreflang="el" href="https://volpcsinfo.github.io/volpsound-hub/el/articles/acoustic-notch-filtering-guide/">
+    <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/volpsound-hub/hi/articles/acoustic-notch-filtering-guide/">
+    <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/volpsound-hub/zh/articles/acoustic-notch-filtering-guide/">
+    <link rel="alternate" hreflang="sv" href="https://volpcsinfo.github.io/volpsound-hub/sv/articles/acoustic-notch-filtering-guide/">
+    <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/volpsound-hub/articles/acoustic-notch-filtering-guide/">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:site_name" content="VolpSound">
+    <meta property="og:title" content="ノッチフィルタ解説（4–12 kHz） | VolpSound">
+    <meta property="og:description" content="4.0〜12.0 kHzのノッチフィルタの仕組み、非圧縮WAVを選ぶ理由、周波数帯ごとの選び方を解説します。">
+    <meta property="og:url" content="https://volpcsinfo.github.io/volpsound-hub/ja/articles/acoustic-notch-filtering-guide/">
+    <meta property="og:image" content="https://volpcsinfo.github.io/volpsound-hub/og-image.jpg?v=2026.12.31.2">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ノッチフィルタ解説（4–12 kHz） | VolpSound">
+    <meta name="twitter:description" content="4.0〜12.0 kHzのノッチフィルタの仕組み、非圧縮WAVを選ぶ理由、周波数帯ごとの選び方を解説します。">
+    <meta name="twitter:image" content="https://volpcsinfo.github.io/volpsound-hub/og-image.jpg?v=2026.12.31.2">
+    <link rel="icon" href="../../../favicon.ico?v=2026.12.31.2" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../favicon-32.png?v=2026.12.31.2">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../../favicon-192.png?v=2026.12.31.2">
+    <link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=2026.12.31.2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../style.css?v=2026.12.31.2">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://volpcsinfo.github.io/volpsound-hub/#org",
+      "name": "VolpSound",
+      "url": "https://volpcsinfo.github.io/VolpSoundM/",
+      "logo": "https://volpcsinfo.github.io/volpsound-hub/assets/volpsound-logo.jpg?v=2026.12.31.2",
+      "sameAs": [
+        "https://youtube.com/@volpsound?sub_confirmation=1",
+        "https://volpsound.gumroad.com",
+        "https://music.apple.com/artist/volpsound/1885946987",
+        "https://open.spotify.com/artist/13FTmj2I6k1Cp0mE8f2nvO",
+        "https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp",
+        "https://volpcsinfo.github.io/VolpSoundM/",
+        "https://volpcsinfo.github.io/utilsvolpsound/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "VolpSound Hub",
+          "item": "https://volpcsinfo.github.io/volpsound-hub/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ガイド",
+          "item": "https://volpcsinfo.github.io/volpsound-hub/ja/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "アコースティック・ノッチフィルタの仕組み（4–12 kHz）",
+          "item": "https://volpcsinfo.github.io/volpsound-hub/ja/articles/acoustic-notch-filtering-guide/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://volpcsinfo.github.io/volpsound-hub/ja/articles/acoustic-notch-filtering-guide/#article",
+      "headline": "アコースティック・ノッチフィルタの仕組み（4–12 kHz）",
+      "description": "4.0〜12.0 kHzのノッチフィルタの仕組み、非圧縮WAVを選ぶ理由、周波数帯ごとの選び方を解説します。",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "image": "https://volpcsinfo.github.io/volpsound-hub/og-image.jpg?v=2026.12.31.2",
+      "author": {
+        "@id": "https://volpcsinfo.github.io/volpsound-hub/#org"
+      },
+      "publisher": {
+        "@id": "https://volpcsinfo.github.io/volpsound-hub/#org"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://volpcsinfo.github.io/volpsound-hub/ja/articles/acoustic-notch-filtering-guide/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://volpcsinfo.github.io/volpsound-hub/ja/articles/acoustic-notch-filtering-guide/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "なぜMP3ではなくWAVが良いのですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "非可逆圧縮では狭いフィルタ部分が変化しやすいため、WAVの方が正確に再生できます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ヘッドホンとスピーカーどちらが良いですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "低音量であればどちらも使えます。周波数の比較にはヘッドホン、就寝時はスピーカーが快適です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "心地よい周波数の見つけ方は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "YouTubeの30秒テストやApple Musicの直通シングル（4–12 kHz）で静かに比較してみてください。"
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <div class="background-glow" aria-hidden="true"></div>
+    <div class="spectrum-hairline" aria-hidden="true"></div>
+    <header class="top-nav">
+        <div class="top-nav-inner">
+            <a class="brand-wordmark" href="../../../ja/">
+                <img class="brand-mark" src="../../../assets/volpsound-mark.png?v=2026.12.31.2" alt="VolpSound" width="28" height="28">
+                <span>VolpSound</span>
+            </a>
+            <nav class="top-nav-links" aria-label="Main">
+                <a class="top-nav-link" href="../../../ja/">ホーム</a><a class="top-nav-link" href="../../../ja/gumroad/">Gumroad</a><a class="top-nav-link" href="../../../ja/app/">アプリ</a><a class="top-nav-link" href="../../../ja/apple-music/">Apple Music</a><a class="top-nav-link" href="../../../ja/youtube/">YouTube</a><a class="top-nav-link active" href="../../../ja/articles/" aria-current="page">ガイド</a>
+            </nav>
+            <div class="top-nav-actions">
+                <select id="language-selector" aria-label="言語">
+                    <option value="../../../articles/acoustic-notch-filtering-guide/" data-lang="en">English</option>
+                    <option value="../../../es/articles/acoustic-notch-filtering-guide/" data-lang="es">Español</option>
+                    <option value="../../../de/articles/acoustic-notch-filtering-guide/" data-lang="de">Deutsch</option>
+                    <option value="../../../fr/articles/acoustic-notch-filtering-guide/" data-lang="fr">Français</option>
+                    <option value="../../../it/articles/acoustic-notch-filtering-guide/" data-lang="it">Italiano</option>
+                    <option value="../../../pt/articles/acoustic-notch-filtering-guide/" data-lang="pt">Português</option>
+                    <option value="../../../ja/articles/acoustic-notch-filtering-guide/" data-lang="ja" selected>日本語</option>
+                    <option value="../../../ko/articles/acoustic-notch-filtering-guide/" data-lang="ko">한국어</option>
+                    <option value="../../../ar/articles/acoustic-notch-filtering-guide/" data-lang="ar">العربية</option>
+                    <option value="../../../tr/articles/acoustic-notch-filtering-guide/" data-lang="tr">Türkçe</option>
+                    <option value="../../../ru/articles/acoustic-notch-filtering-guide/" data-lang="ru">Русский</option>
+                    <option value="../../../nl/articles/acoustic-notch-filtering-guide/" data-lang="nl">Nederlands</option>
+                    <option value="../../../el/articles/acoustic-notch-filtering-guide/" data-lang="el">Ελληνικά</option>
+                    <option value="../../../hi/articles/acoustic-notch-filtering-guide/" data-lang="hi">हिन्दी</option>
+                    <option value="../../../zh/articles/acoustic-notch-filtering-guide/" data-lang="zh">简体中文</option>
+                    <option value="../../../sv/articles/acoustic-notch-filtering-guide/" data-lang="sv">Svenska</option>
+                </select>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <header class="profile-header">
+            <div class="avatar-ring">
+                <img src="../../../assets/volpsound-logo.webp?v=2026.12.31.2" alt="VolpSound" width="72" height="72">
+            </div>
+            <nav class="crumb" aria-label="breadcrumb"><a href="../../../ja/">VolpSound Hub</a> <span aria-hidden="true">/</span> <a href="../../../ja/articles/">ガイド</a> <span aria-hidden="true">/</span> <span>アコースティック・ノッチフィルタの仕組み（4–12 kHz）</span></nav>
+            <div class="title-wrapper">
+                <h1>アコースティック・ノッチフィルタの仕組み（4–12 kHz）</h1>
+            </div>
+            <p class="tagline">4.0 kHzから12.0 kHzまでの実用周波数ガイド</p>
+        </header>
+
+        <article class="article-body">
+            <div class="article-meta-bar">
+                <span>音響ガイド</span>
+                <span>更新日: <time datetime="2026-12-31">2026-12-31</time></span>
+                <span>読了目安4分</span>
+            </div>
+            <p>静かな部屋では環境音や高い音が気になりやすくなります。ノッチフィルタは選択した中心周波数の狭い帯域を穏やかに抑え、周囲の音を柔らかく保ちます。</p>
+
+            <h2>ノッチフィルタ音声の特徴</h2>
+            <p>通常のマスキングは全帯域に均等に音を広げます。ノッチ音声は特定の帯域（6.0 kHz、7.5 kHz、9.0 kHz、11.5 kHzなど）をピンポイントで抑えた背景音を作ります。</p>
+            <ul>
+                <li>非圧縮WAVで波形を保持：強い圧縮は狭いノッチをぼやけさせるため、WAV再生が適しています。</li>
+                <li>音量は小さく設定：長時間でも負担が少ない控えめな音量を保ちます。</li>
+                <li>シームレスループ：60秒・3分半・1〜3時間まで継ぎ目なく再生できます。</li>
+            </ul>
+
+            <h2>4.0〜12.0 kHzの帯域の選び方</h2>
+            <p>Apple MusicのシングルやWAVパックを選ぶ前に、4つの帯域を確認してください。</p>
+            <div class="article-table-wrap">
+                <table class="article-table">
+                    <thead>
+                        <tr>
+                            <th>Hz</th>
+                            <th>主な用途</th>
+                            <th>Apple Music</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong class="mono">4.0–5.5 kHz</strong></td>
+                            <td>低めの高域：4000 Hz / 5500 Hzシングル、4–11 kHzパック。</td>
+                            <td><div class="freq-strip" style="margin:0;"><a class="freq-link" href="https://music.apple.com/album/tinnitus-4000hz-relief-single-ep/1886014029" target="_blank" rel="noopener noreferrer">4000 Hz</a> <a class="freq-link" href="https://music.apple.com/album/5500-hz-notch-filter-for-tinnitus-relief-single-ep/1890675300" target="_blank" rel="noopener noreferrer">5500 Hz</a></div></td>
+                        </tr>
+                        <tr>
+                            <td><strong class="mono">6.0–7.5 kHz</strong></td>
+                            <td>人気の帯域：6000 Hz / 7500 Hzシングルおよびカラー+Hz個別曲。</td>
+                            <td><div class="freq-strip" style="margin:0;"><a class="freq-link" href="https://music.apple.com/album/6000-hz-notch-filter-for-tinnitus-relief-single-ep/1886457956" target="_blank" rel="noopener noreferrer">6000 Hz</a> <a class="freq-link" href="https://music.apple.com/album/7500-hz-notch-filter-for-tinnitus-relief-single-ep/1890542212" target="_blank" rel="noopener noreferrer">7500 Hz</a></div></td>
+                        </tr>
+                        <tr>
+                            <td><strong class="mono">8.0–9.5 kHz</strong></td>
+                            <td>高域：8500 Hz / 9000 Hzシングル、10時間黒画面セッション。</td>
+                            <td><div class="freq-strip" style="margin:0;"><a class="freq-link" href="https://music.apple.com/album/8500-hz-notch-filter-for-tinnitus-relief-single-ep/1890542651" target="_blank" rel="noopener noreferrer">8500 Hz</a> <a class="freq-link" href="https://music.apple.com/album/9000-hz-notch-filter-for-tinnitus-relief-single-ep/1887664781" target="_blank" rel="noopener noreferrer">9000 Hz</a></div></td>
+                        </tr>
+                        <tr>
+                            <td><strong class="mono">10.0–12.0 kHz</strong></td>
+                            <td>超高域：10000 Hz / 11000 Hz、11.5・12.0 kHz専用WAVパック。</td>
+                            <td><div class="freq-strip" style="margin:0;"><a class="freq-link" href="https://music.apple.com/album/10000-hz-notch-filter-for-tinnitus-relief-single-ep/1886691324" target="_blank" rel="noopener noreferrer">10000 Hz</a> <a class="freq-link" href="https://music.apple.com/album/11000-hz-notch-filter-for-tinnitus-relief-single-ep/1887664843" target="_blank" rel="noopener noreferrer">11000 Hz</a> <a class="freq-link" href="https://music.apple.com/album/12000-hz-notch-filter-for-tinnitus-relief-single-ep/1886691218" target="_blank" rel="noopener noreferrer">12000 Hz</a></div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>おすすめのWAVパック</h2>
+            <p>まずは無料スターター（$0+、WAV 3曲）で試聴できます。All-Accessバンドルは6パック計68曲を$19.99 USDで収録（単品計$40.00比で50%お得）。</p>
+            <ul>
+                <li><a href="https://volpsound.gumroad.com/l/bdhtq?utm_source=hub&amp;utm_medium=article-notch&amp;utm_campaign=bdhtq_ja" target="_blank" rel="noopener noreferrer">4–11 kHz Loop Pack (19 WAVs · $7) &rarr;</a></li>
+                <li><a href="https://volpsound.gumroad.com/l/oxpgry?utm_source=hub&amp;utm_medium=article-notch&amp;utm_campaign=oxpgry_ja" target="_blank" rel="noopener noreferrer">4.0–12.0 kHz Extended Pack (17 WAVs · $10) &rarr;</a></li>
+                <li><a href="https://volpsound.gumroad.com/l/flkeeh?utm_source=hub&amp;utm_medium=article-notch&amp;utm_campaign=flkeeh_ja" target="_blank" rel="noopener noreferrer">11.5 &amp; 12.0 kHz High-Frequency Pack (6 WAVs · $4) &rarr;</a></li>
+                <li><a href="../../../ja/articles/color-noise-sleep-focus-guide/">7色のカラーノイズ徹底比較 &rarr;</a></li>
+            </ul>
+
+            <h2>よくある質問</h2>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>なぜMP3ではなくWAVが良いのですか？</summary>
+                    <p>非可逆圧縮では狭いフィルタ部分が変化しやすいため、WAVの方が正確に再生できます。</p>
+                </details>
+                <details class="faq-item">
+                    <summary>ヘッドホンとスピーカーどちらが良いですか？</summary>
+                    <p>低音量であればどちらも使えます。周波数の比較にはヘッドホン、就寝時はスピーカーが快適です。</p>
+                </details>
+                <details class="faq-item">
+                    <summary>心地よい周波数の見つけ方は？</summary>
+                    <p>YouTubeの30秒テストやApple Musicの直通シングル（4–12 kHz）で静かに比較してみてください。</p>
+                </details>
+            </div>
+
+            <div class="cta-box">
+                <h3>WAVストアを見る</h3>
+                <p>4.0 kHzから12.0 kHzまでの実用周波数ガイド</p>
+                <div class="cta-row">
+                    <a class="cta-btn primary" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=hub&amp;utm_medium=article-notch&amp;utm_campaign=free-sampler_ja" target="_blank" rel="noopener noreferrer">無料WAV ($0+) <svg class="cta-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+                    <a class="cta-btn secondary" href="https://volpsound.gumroad.com/l/all-access?utm_source=hub&amp;utm_medium=article-notch&amp;utm_campaign=all-access_ja" target="_blank" rel="noopener noreferrer">All-Access ($19.99)</a>
+                    <a class="cta-btn ghost" href="../../../ja/apple-music/">Apple Music</a>
+                </div>
+            </div>
+            <p class="disclaimer"><em>リラックス・集中・サウンドマスキングのための機能性オーディオです。医療機器ではなく、専門的なケアの代わりにはなりません。音量は小さめにしてください。</em></p>
+        </article>
+
+        <footer class="social-footer">
+            <div class="footer-brand">
+                <img class="brand-mark" src="../../../assets/volpsound-mark.png?v=2026.12.31.2" alt="VolpSound" width="24" height="24">
+                <span>VolpSound</span>
+                <span class="footer-spectrum-mini" aria-hidden="true"></span>
+            </div>
+            <div class="social-links">
+                <a class="social-btn" href="https://volpcsinfo.github.io/VolpSoundM/ja/?utm_source=hub&amp;utm_medium=landing&amp;utm_campaign=home_ja" target="_blank" rel="noopener">VolpSound</a>
+                <a class="social-btn" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a class="social-btn" href="https://volpsound.gumroad.com/?utm_source=hub&amp;utm_medium=footer&amp;utm_campaign=store_ja" target="_blank" rel="noopener noreferrer">Gumroad</a>
+                <a class="social-btn" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp&amp;referrer=utm_source%3Dhub%26utm_medium%3Dfooter%26utm_campaign%3Dapp_ja" target="_blank" rel="noopener noreferrer">Google Play</a>
+                <a class="social-btn" href="https://music.apple.com/artist/volpsound/1885946987" target="_blank" rel="noopener noreferrer">Apple Music</a>
+                <a class="social-btn" href="https://open.spotify.com/artist/13FTmj2I6k1Cp0mE8f2nvO" target="_blank" rel="noopener noreferrer">Spotify</a>
+                <a class="social-btn" href="https://volpcsinfo.github.io/utilsvolpsound/?utm_source=hub&amp;utm_medium=footer&amp;utm_campaign=tools_ja" target="_blank" rel="noopener">Tools</a>
+                <a class="social-btn" href="../../../ja/articles/">ガイド</a>
+            </div>
+            <nav class="lang-footer-nav" aria-label="言語">
+                <a href="../../../articles/acoustic-notch-filtering-guide/" hreflang="en" class="lang-pill">English</a> <a href="../../../es/articles/acoustic-notch-filtering-guide/" hreflang="es" class="lang-pill">Español</a> <a href="../../../de/articles/acoustic-notch-filtering-guide/" hreflang="de" class="lang-pill">Deutsch</a> <a href="../../../fr/articles/acoustic-notch-filtering-guide/" hreflang="fr" class="lang-pill">Français</a> <a href="../../../it/articles/acoustic-notch-filtering-guide/" hreflang="it" class="lang-pill">Italiano</a> <a href="../../../pt/articles/acoustic-notch-filtering-guide/" hreflang="pt" class="lang-pill">Português</a> <a href="../../../ja/articles/acoustic-notch-filtering-guide/" hreflang="ja" class="lang-pill active">日本語</a> <a href="../../../ko/articles/acoustic-notch-filtering-guide/" hreflang="ko" class="lang-pill">한국어</a> <a href="../../../ar/articles/acoustic-notch-filtering-guide/" hreflang="ar" class="lang-pill">العربية</a> <a href="../../../tr/articles/acoustic-notch-filtering-guide/" hreflang="tr" class="lang-pill">Türkçe</a> <a href="../../../ru/articles/acoustic-notch-filtering-guide/" hreflang="ru" class="lang-pill">Русский</a> <a href="../../../nl/articles/acoustic-notch-filtering-guide/" hreflang="nl" class="lang-pill">Nederlands</a> <a href="../../../el/articles/acoustic-notch-filtering-guide/" hreflang="el" class="lang-pill">Ελληνικά</a> <a href="../../../hi/articles/acoustic-notch-filtering-guide/" hreflang="hi" class="lang-pill">हिन्दी</a> <a href="../../../zh/articles/acoustic-notch-filtering-guide/" hreflang="zh" class="lang-pill">简体中文</a> <a href="../../../sv/articles/acoustic-notch-filtering-guide/" hreflang="sv" class="lang-pill">Svenska</a>
+            </nav>
+            <p class="home-disclaimer">リラックス・集中・サウンドマスキングのための機能性オーディオです。医療機器ではなく、専門的なケアの代わりにはなりません。音量は小さめにしてください。</p>
+            <p class="copyright">© 2026 VolpSound Audio</p>
+        </footer>
+    </main>
+    <script src="../../../links.js?v=2026.12.31.2"></script>
+</body>
+</html>
